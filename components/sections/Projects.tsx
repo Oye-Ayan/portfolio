@@ -201,23 +201,23 @@ export default function Projects() {
     <>
       <ProjectShowcase isOpen={!!activeProject} onClose={() => setActiveProject(null)} project={activeProject} />
 
-      <section id="projects" className="py-28 md:py-40 bg-dark" aria-label="Featured projects by Muhammad Ayan Khan">
+      <section id="projects" className="py-24 md:py-32 bg-dark" aria-label="Featured projects by Muhammad Ayan Khan">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-12 md:mb-16">
           <TextReveal
             as="h2"
-            className="text-xs font-semibold tracking-[0.2em] text-accent uppercase mb-4"
+            className="text-xs font-medium tracking-[0.01em] text-accent mb-3"
           >
             Selected Work
           </TextReveal>
           <TextReveal
             as="h3"
-            className="text-4xl md:text-5xl font-display font-bold text-text-primary tracking-tight mb-4"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-semibold text-text-primary tracking-[-0.025em] leading-[1.06] mb-4"
           >
             Projects & Case Studies
           </TextReveal>
-          <ScrollReveal once={false} delay={0.15}>
-            <p className="text-text-secondary text-lg leading-relaxed max-w-xl">
-              Mobile apps, machine learning systems, and full-stack platforms built with care and clean architecture.
+          <ScrollReveal once={false} delay={0.1}>
+            <p className="text-text-secondary text-base md:text-lg leading-relaxed max-w-xl">
+              Mobile apps, machine learning systems, and full-stack platforms built for real-world deployment
             </p>
           </ScrollReveal>
         </div>
@@ -229,12 +229,12 @@ export default function Projects() {
             return (
               <TiltCard
                 key={i}
-                tiltStrength={6}
-                className="w-[320px] sm:w-[450px] md:w-[600px] flex-shrink-0"
+                tiltStrength={4.5}
+                className="w-[320px] sm:w-[440px] md:w-[560px] flex-shrink-0"
               >
                 <div
                   onClick={hasCaseStudy ? () => openCaseStudy(project) : undefined}
-                  className={`w-full h-full flex flex-col bg-surface border border-border rounded-3xl overflow-hidden hover:border-accent/[0.4] hover:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.1),0_0_30px_-10px_rgba(5,150,105,0.15)] dark:hover:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.8),0_0_30px_-10px_rgba(100,217,154,0.15)] transition-all duration-500 group preserve-3d ${hasCaseStudy ? 'cursor-pointer' : ''}`}
+                  className={`w-full h-full flex flex-col glass-3d rounded-2xl overflow-hidden group preserve-3d ${hasCaseStudy ? 'cursor-pointer' : ''}`}
                 >
                   <div className="relative aspect-[16/10] bg-black/5 dark:bg-black/40 border-b border-border overflow-hidden [transform:translateZ(12px)]">
                     <div className="absolute inset-0 p-6 flex items-center justify-center">
@@ -243,8 +243,8 @@ export default function Projects() {
                           src={project.image}
                           alt={project.title}
                           fill
-                          sizes="(max-width: 640px) 320px, (max-width: 768px) 450px, 600px"
-                          className="object-contain group-hover:scale-105 transition-transform duration-700 ease-out"
+                          sizes="(max-width: 640px) 320px, (max-width: 768px) 440px, 560px"
+                          className="object-contain group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                           loading="lazy"
                           quality={85}
                         />
@@ -253,40 +253,40 @@ export default function Projects() {
 
                     {/* Interactive Overlay for Case Study */}
                     {hasCaseStudy && (
-                      <div className="absolute inset-0 bg-black/50 dark:bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center z-20 backdrop-blur-sm">
-                        <span className="flex items-center gap-2 text-white font-bold tracking-widest uppercase text-sm bg-accent/30 dark:bg-accent/20 border border-accent/60 px-6 py-3 rounded-full [transform:translateZ(25px)] shadow-lg">
-                          <FiMaximize2 className="text-xl" /> View More
+                      <div className="absolute inset-0 bg-black/50 dark:bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center z-20 backdrop-blur-sm">
+                        <span className="flex items-center gap-2 font-medium text-sm bg-surface/95 text-text-primary border border-border px-4 py-2 rounded-lg shadow-[var(--shadow-sm)] [transform:translateZ(24px)]">
+                          <FiMaximize2 className="text-base text-accent" /> View Case Study
                         </span>
                       </div>
                     )}
 
                     {project.enterprise && (
-                      <div className="absolute top-4 left-4 z-30 [transform:translateZ(30px)]">
-                        <span className="px-3 py-1 text-[10px] font-bold text-white bg-emerald-600/90 rounded-md uppercase tracking-wider shadow-lg shadow-emerald-950/20 backdrop-blur-sm">
+                      <div className="absolute top-4 left-4 z-30 [transform:translateZ(26px)]">
+                        <span className="px-2.5 py-1 text-xs font-medium text-text-primary bg-surface/95 border border-border rounded-md backdrop-blur-sm">
                           Enterprise
                         </span>
                       </div>
                     )}
 
                     {project.featured && (
-                      <div className="absolute top-4 right-4 z-30 [transform:translateZ(30px)]">
-                        <span className="px-3 py-1 text-[10px] font-bold text-dark bg-accent rounded-md uppercase tracking-wider shadow-lg shadow-accent/20">
+                      <div className="absolute top-4 right-4 z-30 [transform:translateZ(26px)]">
+                        <span className="px-2.5 py-1 text-xs font-medium text-accent bg-surface/95 border border-border rounded-md backdrop-blur-sm">
                           Featured
                         </span>
                       </div>
                     )}
                   </div>
 
-                  <div className="p-8 flex flex-col flex-1 preserve-3d">
-                    <h4 className="text-2xl font-display font-bold text-text-primary mb-2 tracking-tight [transform:translateZ(18px)]">
+                  <div className="p-6 md:p-8 flex flex-col flex-1 preserve-3d">
+                    <h4 className="text-xl md:text-2xl font-display font-semibold text-text-primary mb-1.5 tracking-tight [transform:translateZ(18px)]">
                       {project.title}
                     </h4>
                     {project.subtitle && (
-                      <p className="text-accent text-sm font-semibold mb-4 [transform:translateZ(14px)]">
+                      <p className="text-accent text-sm font-medium mb-3 [transform:translateZ(14px)]">
                         {project.subtitle}
                       </p>
                     )}
-                    <p className="text-text-secondary text-sm leading-relaxed mb-8 flex-1 font-body [transform:translateZ(10px)]">
+                    <p className="text-text-secondary text-sm leading-relaxed mb-6 flex-1 font-body [transform:translateZ(10px)]">
                       {project.description}
                     </p>
 
@@ -294,7 +294,7 @@ export default function Projects() {
                       {project.tags.map((tag, tagIndex) => (
                         <span
                           key={tagIndex}
-                          className="px-2.5 py-1 text-[10px] font-semibold text-text-primary bg-surface/80 border border-border rounded tracking-wider uppercase"
+                          className="px-2.5 py-1 text-xs font-medium text-text-secondary bg-black/[0.03] dark:bg-white/[0.04] border border-border rounded-md"
                         >
                           {tag}
                         </span>
@@ -302,15 +302,15 @@ export default function Projects() {
                     </div>
 
                     {project.demo && (
-                      <div className="mt-auto flex items-center justify-between pt-5 border-t border-border [transform:translateZ(14px)]">
+                      <div className="mt-auto flex items-center justify-between pt-4 border-t border-border [transform:translateZ(14px)]">
                         <a
                           href={project.demo}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="flex items-center gap-2.5 text-sm font-semibold text-accent hover:text-text-primary transition-colors group/link"
+                          className="flex items-center gap-2 text-sm font-medium text-accent hover:text-text-primary transition-colors duration-150"
                         >
-                          <FiExternalLink className="text-lg" /> {project.demoLabel || 'Live Demo'}
+                          <FiExternalLink className="text-base" /> {project.demoLabel || 'Live Demo'}
                         </a>
                       </div>
                     )}
@@ -321,28 +321,28 @@ export default function Projects() {
           })}
 
           <TiltCard
-            tiltStrength={6}
-            className="w-[320px] sm:w-[400px] md:w-[500px] flex-shrink-0"
+            tiltStrength={4.5}
+            className="w-[320px] sm:w-[400px] md:w-[480px] flex-shrink-0"
           >
             <a
               href="https://github.com/Oye-Ayan"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full h-full flex flex-col items-center justify-center text-center gap-6 bg-surface border border-border rounded-3xl p-10 hover:border-accent/[0.4] transition-colors duration-500 group preserve-3d"
+              className="w-full h-full flex flex-col items-center justify-center text-center gap-5 glass-3d rounded-2xl p-8 group preserve-3d"
             >
-              <span className="w-16 h-16 rounded-2xl bg-surface border border-border flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-colors duration-500 [transform:translateZ(25px)] shadow-[0_0_20px_rgba(5,150,105,0.15)] dark:shadow-[0_0_20px_rgba(100,217,154,0.2)]">
-                <FaGithub className="text-3xl text-text-primary group-hover:text-dark transition-colors duration-500" />
+              <span className="w-14 h-14 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] border border-border flex items-center justify-center group-hover:border-accent/40 transition-colors duration-200 [transform:translateZ(24px)]">
+                <FaGithub className="text-2xl text-text-secondary group-hover:text-text-primary transition-colors duration-200" />
               </span>
               <div className="[transform:translateZ(18px)]">
-                <h4 className="text-2xl font-display font-bold text-text-primary tracking-tight mb-2">
+                <h4 className="text-xl font-display font-semibold text-text-primary tracking-tight mb-2">
                   More on GitHub
                 </h4>
                 <p className="text-text-secondary text-sm leading-relaxed font-body">
-                  Explore the rest of the code, experiments, and side projects.
+                  Explore additional repositories, experiments, and open-source code
                 </p>
               </div>
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-accent group-hover:text-text-primary transition-colors [transform:translateZ(20px)]">
-                View Profile <FiArrowUpRight className="text-lg" />
+              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent group-hover:text-text-primary transition-colors duration-150 [transform:translateZ(20px)]">
+                View Profile <FiArrowUpRight className="text-base" />
               </span>
             </a>
           </TiltCard>

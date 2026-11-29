@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState, useCallback, ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useRef, useCallback, ReactNode } from 'react';
+import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate, useReducedMotion } from 'framer-motion';
 
 interface TiltCardProps {
   children: ReactNode;
@@ -13,15 +13,26 @@ interface TiltCardProps {
 export default function TiltCard({
   children,
   className = '',
-  tiltStrength = 8,
+  tiltStrength = 5,
   glareEnabled = true,
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const rectRef = useRef<DOMRect | null>(null);
   const prefersReduced = useReducedMotion();
 
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, scale: 1 });
-  const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
+  // Zero-render motion values driven outside React's render loop
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const glareX = useMotionValue(50);
+  const glareY = useMotionValue(50);
+  const glareOpacity = useMotionValue(0);
+
+  const springConfig = { stiffness: 180, damping: 22, mass: 0.5 };
+  const rotateX = useSpring(useTransform(rawY, [-1, 1], [tiltStrength, -tiltStrength]), springConfig);
+  const rotateY = useSpring(useTransform(rawX, [-1, 1], [-tiltStrength, tiltStrength]), springConfig);
+  const smoothGlareOpacity = useSpring(glareOpacity, { stiffness: 200, damping: 25 });
+
+  const glareBackground = useMotionTemplate`radial-gradient(circle 340px at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.14) 0%, var(--color-accent-glow) 35%, transparent 72%)`;
 
   const handleMouseEnter = useCallback(() => {
     if (cardRef.current) {
@@ -29,7 +40,8 @@ export default function TiltCard({
     }
   }, []);
 
-  const calculateTilt = useCallback((clientX: number, clientY: number) => {
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+    if (prefersReduced) return;
     if (!rectRef.current && cardRef.current) {
       rectRef.current = cardRef.current.getBoundingClientRect();
     }
@@ -39,31 +51,22 @@ export default function TiltCard({
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
-    const normalX = (clientX - centerX) / (rect.width / 2);
-    const normalY = (clientY - centerY) / (rect.height / 2);
+    const normalX = Math.max(-1, Math.min(1, (e.clientX - centerX) / (rect.width / 2)));
+    const normalY = Math.max(-1, Math.min(1, (e.clientY - centerY) / (rect.height / 2)));
 
-    setTilt({
-      rotateX: -normalY * tiltStrength,
-      rotateY: normalX * tiltStrength,
-      scale: 1.015,
-    });
-
-    const glareX = ((clientX - rect.left) / rect.width) * 100;
-    const glareY = ((clientY - rect.top) / rect.height) * 100;
-
-    setGlare({ x: glareX, y: glareY, opacity: 0.12 });
-  }, [tiltStrength]);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (prefersReduced) return;
-    calculateTilt(e.clientX, e.clientY);
-  }, [calculateTilt, prefersReduced]);
+    rawX.set(normalX);
+    rawY.set(normalY);
+    glareX.set(((e.clientX - rect.left) / rect.width) * 100);
+    glareY.set(((e.clientY - rect.top) / rect.height) * 100);
+    glareOpacity.set(1);
+  }, [prefersReduced, rawX, rawY, glareX, glareY, glareOpacity]);
 
   const handleReset = useCallback(() => {
     rectRef.current = null;
-    setTilt({ rotateX: 0, rotateY: 0, scale: 1 });
-    setGlare({ x: 50, y: 50, opacity: 0 });
-  }, []);
+    rawX.set(0);
+    rawY.set(0);
+    glareOpacity.set(0);
+  }, [rawX, rawY, glareOpacity]);
 
   if (prefersReduced) {
     return (
@@ -82,13 +85,9 @@ export default function TiltCard({
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleReset}
-      animate={{
-        rotateX: tilt.rotateX,
-        rotateY: tilt.rotateY,
-        scale: tilt.scale,
-      }}
-      transition={{ type: 'spring', stiffness: 280, damping: 22 }}
       style={{
+        rotateX,
+        rotateY,
         perspective: 1200,
         transformStyle: 'preserve-3d',
       }}
@@ -102,10 +101,9 @@ export default function TiltCard({
       {glareEnabled && (
         <motion.div
           className="absolute inset-0 pointer-events-none rounded-[inherit] overflow-hidden z-20"
-          animate={{ opacity: glare.opacity }}
-          transition={{ duration: 0.2 }}
           style={{
-            background: `radial-gradient(circle 350px at ${glare.x}% ${glare.y}%, var(--color-accent-glow) 0%, rgba(255, 255, 255, 0.08) 35%, transparent 70%)`,
+            opacity: smoothGlareOpacity,
+            background: glareBackground,
           }}
         />
       )}

@@ -1,8 +1,8 @@
 
 'use client';
 
-import { motion } from 'framer-motion';
-import { ReactNode } from 'react';
+import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
+import { ReactNode, useRef, useCallback } from 'react';
 
 interface ButtonProps {
   children: ReactNode;
@@ -19,24 +19,49 @@ export default function Button({
   onClick,
   className = ''
 }: ButtonProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, { stiffness: 180, damping: 18, mass: 0.4 });
+  const springY = useSpring(y, { stiffness: 180, damping: 18, mass: 0.4 });
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReduced || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    x.set((e.clientX - centerX) * 0.16);
+    y.set((e.clientY - centerY) * 0.16);
+  }, [prefersReduced, x, y]);
+
+  const handleMouseLeave = useCallback(() => {
+    x.set(0);
+    y.set(0);
+  }, [x, y]);
+
   const baseStyles = `
-    px-6 py-3 rounded-md font-medium text-sm tracking-wide
-    inline-flex items-center gap-2.5
-    transition-all duration-300
+    px-5 py-2.5 rounded-lg font-medium text-sm whitespace-nowrap
+    inline-flex items-center justify-center gap-2
+    transition-[background-color,border-color,color,transform,box-shadow] duration-200
   `.replace(/\s+/g, ' ').trim();
 
   const variants = {
-    primary: 'bg-accent text-white dark:text-dark font-semibold hover:bg-accent-hover shadow-[0_2px_8px_rgba(5,150,105,0.25)] dark:shadow-[0_2px_8px_rgba(100,217,154,0.2)] hover:shadow-[0_4px_16px_rgba(5,150,105,0.35)] dark:hover:shadow-[0_4px_16px_rgba(100,217,154,0.3)] active:scale-[0.98]',
-    secondary: 'bg-surface text-text-primary border border-border hover:border-accent/40 hover:bg-surface/80 shadow-[0_1px_3px_rgba(120,100,70,0.06)] dark:shadow-none active:scale-[0.98]',
-    outline: 'border border-border text-text-primary hover:border-accent/60 hover:text-accent hover:bg-accent/[0.04] shadow-[0_1px_3px_rgba(120,100,70,0.06)] dark:shadow-none active:scale-[0.98]'
+    primary: 'bg-accent text-white dark:text-dark font-semibold hover:bg-accent-hover shadow-[0_1px_2px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.22)] active:scale-[0.98]',
+    secondary: 'bg-surface text-text-primary border border-border hover:border-text-tertiary/40 hover:bg-surface-hover shadow-[var(--shadow-sm)] active:scale-[0.98]',
+    outline: 'bg-surface/60 backdrop-blur-md border border-border text-text-primary hover:border-accent/50 hover:bg-surface-hover shadow-[var(--shadow-sm)] active:scale-[0.98]'
   };
 
   const Component = href ? 'a' : 'button';
 
   return (
     <motion.div
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.97 }}
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ x: springX, y: springY }}
+      whileTap={{ scale: 0.98 }}
       className="inline-block"
     >
       <Component

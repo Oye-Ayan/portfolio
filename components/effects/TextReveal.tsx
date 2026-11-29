@@ -35,18 +35,18 @@ export default function TextReveal({
       {words.map((word, i) => (
         <motion.span
           key={`${word}-${i}`}
-          initial={{ opacity: 0, y: 28, filter: 'blur(6px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{
-            duration: 0.7,
+            duration: 0.45,
             delay: delay + i * stagger,
-            ease: [0.16, 1, 0.3, 1],
+            ease: [0.22, 1, 0.36, 1],
           }}
           className="inline-block"
           style={{
             marginRight: i < words.length - 1 ? '0.3em' : 0,
-            animation: 'textRevealFallback 0.7s ease-out 1.2s forwards',
+            animation: 'textRevealFallback 0.5s ease-out 1s forwards',
           }}
         >
           {word}

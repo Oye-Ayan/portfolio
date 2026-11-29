@@ -167,13 +167,13 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
           {/* Logo / Brand */}
           <a href="#home" onClick={(e) => handleLinkClick(e, '#home')} className="relative group">
-            <span className="text-xl font-display font-bold tracking-tighter text-text-primary">
+            <span className="text-lg font-display font-medium tracking-tight text-text-primary">
               Ayan<span className="text-accent">.</span>
             </span>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace('#', '');
               return (
@@ -182,17 +182,17 @@ export default function Navbar() {
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative text-sm font-medium tracking-wide transition-colors duration-300 ${
-                    isActive ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary'
+                  className={`relative text-sm font-normal transition-colors duration-150 ${
+                    isActive ? 'text-text-primary font-medium' : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
                   {link.name}
                   {isActive && (
                     <motion.div
                       layoutId="activeSectionIndicator"
-                      className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-accent"
+                      className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] bg-accent"
                       initial={false}
-                      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     />
                   )}
                 </a>
@@ -208,10 +208,10 @@ export default function Navbar() {
             <div className="hidden lg:block">
               <Button
                 variant="primary"
-                className="py-2.5 px-6 text-sm"
+                className="py-2 px-5 text-sm"
                 onClick={() => navigateTo('#contact')}
               >
-                Let&apos;s Talk
+                Get in Touch
               </Button>
             </div>
 
@@ -271,7 +271,7 @@ export default function Navbar() {
                 );
               })}
               <Button variant="primary" className="mt-4" onClick={() => navigateTo('#contact')}>
-                Let&apos;s Talk
+                Get in Touch
               </Button>
             </nav>
           </motion.div>

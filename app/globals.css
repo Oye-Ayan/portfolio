@@ -9,7 +9,6 @@
 :root {
   --font-display: var(--font-outfit), sans-serif;
   --font-body: var(--font-inter), sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
 
   /* ─── Light Theme: Warm Parchment Editorial ─── */
   --color-bg-rgb:             244 241 235;
@@ -35,34 +34,28 @@
   --color-accent-hover:   #047857;
   --color-accent-glow:    rgba(5, 150, 105, 0.20);
 
-  /* Light shadow system — warm-tinted, multi-layer */
+  /* Light shadow system — warm-tinted diffusion depth */
   --shadow-sm:
-    0 1px 2px rgba(0,0,0,0.04),
-    0 2px 6px rgba(0,0,0,0.06);
+    0 1px 2px rgba(20, 15, 5, 0.04),
+    0 2px 8px rgba(20, 15, 5, 0.04);
 
   --shadow-card:
-    0 1px 2px  rgba(0,0,0,0.04),
-    0 4px 12px rgba(0,0,0,0.06),
-    0 12px 28px rgba(0,0,0,0.07),
-    0 24px 48px rgba(0,0,0,0.05),
-    inset 0 1px 0 rgba(255,255,255,1.00);
+    0 1px 2px rgba(20, 15, 5, 0.04),
+    0 12px 28px -8px rgba(20, 15, 5, 0.07),
+    0 24px 48px -16px rgba(20, 15, 5, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
   --shadow-card-hover:
-    0 2px 4px  rgba(0,0,0,0.05),
-    0 8px 20px rgba(5,150,105,0.08),
-    0 20px 44px rgba(0,0,0,0.10),
-    0 32px 64px rgba(0,0,0,0.07),
-    0 0 0 1px rgba(5,150,105,0.12),
-    inset 0 1px 0 rgba(255,255,255,1.00);
+    0 2px 6px rgba(20, 15, 5, 0.05),
+    0 20px 44px -12px rgba(20, 15, 5, 0.10),
+    0 32px 64px -20px rgba(5, 150, 105, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 
   --shadow-nav:
-    0 1px 0 rgba(0,0,0,0.06),
-    0 4px 16px rgba(0,0,0,0.08),
-    0 8px 32px rgba(0,0,0,0.05);
+    0 1px 0 rgba(20, 15, 5, 0.06),
+    0 8px 24px -4px rgba(20, 15, 5, 0.06);
 
-  --shadow-tag:
-    0 1px 3px rgba(0,0,0,0.08),
-    0 2px 8px rgba(5,150,105,0.10);
+  --shadow-tag: none;
 }
 
 .dark {
@@ -70,7 +63,7 @@
   --color-bg-rgb:             10 10 11;
   --color-bg-alt-rgb:         15 15 17;
   --color-surface-rgb:        18 18 20;
-  --color-surface-hover-rgb:  26 26 30;
+  --color-surface-hover-rgb:  24 24 28;
   --color-text-primary-rgb:   236 236 238;
   --color-text-secondary-rgb: 161 161 170;
   --color-text-tertiary-rgb:  113 113 122;
@@ -80,27 +73,29 @@
   --color-bg:             #0a0a0b;
   --color-bg-alt:         #0f0f11;
   --color-surface:        #121214;
-  --color-surface-hover:  #1a1a1e;
-  --color-border:         rgba(255,255,255,0.06);
-  --color-border-hover:   rgba(100,217,154,0.25);
+  --color-surface-hover:  #18181c;
+  --color-border:         rgba(255,255,255,0.08);
+  --color-border-hover:   rgba(100,217,154,0.28);
   --color-text-primary:   #ececee;
   --color-text-secondary: #a1a1aa;
   --color-text-tertiary:  #71717a;
   --color-accent:         #64d99a;
   --color-accent-hover:   #4ece88;
-  --color-accent-glow:    rgba(100,217,154,0.15);
+  --color-accent-glow:    rgba(100,217,154,0.12);
 
-  --shadow-sm: none;
+  --shadow-sm:
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
   --shadow-card:
-    0 20px 40px -15px rgba(0,0,0,0.6),
-    inset 0 1px 1px rgba(255,255,255,0.12);
+    0 20px 40px -15px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
 
   --shadow-card-hover:
-    0 25px 50px -10px rgba(0,0,0,0.7),
-    0 0 25px -5px rgba(100,217,154,0.15),
-    inset 0 1px 1px rgba(255,255,255,0.18);
+    0 28px 56px -12px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 
-  --shadow-nav: 0 1px 0 rgba(255,255,255,0.04);
+  --shadow-nav: 0 1px 0 rgba(255,255,255,0.06);
   --shadow-tag: none;
 }
 
@@ -187,78 +182,33 @@ html:not(.dark) body::after {
   border-color: var(--color-border-hover);
 }
 
-/* ─── Primary card surface ─── */
+/* ─── Primary card surface (Liquid Glass refraction + 3D spatial preservation) ─── */
 .glass-3d {
   background: var(--color-surface);
-  backdrop-filter: blur(20px) saturate(1.8);
-  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-card);
   transform-style: preserve-3d;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.3s ease, transform 0.35s ease;
+  transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   overflow: hidden;
 }
 
-/* Light mode: premium frosted card treatment */
-html:not(.dark) .glass-3d {
-  background: linear-gradient(145deg, #ffffff 0%, #fdfbf8 100%);
-}
-
-/* Subtle top-edge shimmer — the "premium" detail */
-html:not(.dark) .glass-3d::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg,
-    transparent 0%,
-    rgba(255,255,255,0.0) 5%,
-    rgba(255,255,255,1.0) 30%,
-    rgba(255,255,255,1.0) 70%,
-    rgba(255,255,255,0.0) 95%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Subtle left accent strip on cards in light mode */
-html:not(.dark) .glass-3d::after {
-  content: '';
-  position: absolute;
-  top: 12%;
-  left: 0;
-  width: 2px;
-  height: 76%;
-  background: linear-gradient(180deg, transparent 0%, rgba(5,150,105,0.25) 30%, rgba(5,150,105,0.25) 70%, transparent 100%);
-  border-radius: 0 1px 1px 0;
-  pointer-events: none;
-}
-
 .glass-3d:hover {
+  background: var(--color-surface-hover);
   border-color: var(--color-border-hover);
   box-shadow: var(--shadow-card-hover);
 }
 
-html:not(.dark) .glass-3d:hover {
-  background: linear-gradient(145deg, #ffffff 0%, #f8fdfb 60%, #f0faf5 100%);
-}
-
 .dark .glass-3d {
-  background: rgba(18,18,20,0.72);
-  border-color: rgba(255,255,255,0.08);
-}
-
-.dark .glass-3d::before,
-.dark .glass-3d::after {
-  display: none;
+  background: rgba(18, 18, 20, 0.78);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .dark .glass-3d:hover {
-  border-color: rgba(100,217,154,0.30);
+  background: rgba(24, 24, 28, 0.88);
+  border-color: var(--color-border-hover);
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -400,30 +350,28 @@ html:not(.dark) .custom-scrollbar::-webkit-scrollbar-thumb:hover {
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 500;
-  transition: all 0.3s ease;
+  transition: background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html:not(.dark) .tag {
-  background: rgba(5,150,105,0.08);
-  color: var(--color-accent);
-  border: 1px solid rgba(5,150,105,0.22);
-  box-shadow: var(--shadow-tag);
+  background: rgba(30,20,5,0.045);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
 }
 
 .dark .tag {
-  background: rgba(100,217,154,0.08);
-  color: #64d99a;
-  border: 1px solid rgba(100,217,154,0.2);
+  background: rgba(255,255,255,0.03);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
 }
 
 .tag:hover {
-  background: var(--color-accent-glow);
-  border-color: var(--color-accent);
-  transform: translateY(-1px);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-hover);
 }
 
 /* ═══════════════════════════════════════════════════════════════

@@ -27,10 +27,10 @@ export default function ScrollReveal({
   const prefersReduced = useReducedMotion();
 
   const directionMap = {
-    up: { y: 32, x: 0 },
-    down: { y: -32, x: 0 },
-    left: { y: 0, x: -36 },
-    right: { y: 0, x: 36 },
+    up: { y: 12, x: 0 },
+    down: { y: -12, x: 0 },
+    left: { y: 0, x: -12 },
+    right: { y: 0, x: 12 },
     none: { y: 0, x: 0 },
   };
 
@@ -46,7 +46,7 @@ export default function ScrollReveal({
         opacity: 0,
         y: offset.y,
         x: offset.x,
-        scale: scale !== 1 ? scale * 0.98 : 1,
+        scale: scale !== 1 ? scale * 0.99 : 1,
       }}
       whileInView={{
         opacity: 1,
@@ -56,9 +56,9 @@ export default function ScrollReveal({
       }}
       viewport={{ once, amount }}
       transition={{
-        duration,
+        duration: 0.45,
         delay,
-        ease: [0.16, 1, 0.3, 1],
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
       style={{

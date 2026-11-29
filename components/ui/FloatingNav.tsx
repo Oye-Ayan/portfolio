@@ -13,10 +13,10 @@ export default function FloatingNav() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 20 }}
+      initial={{ opacity: 0, x: 12 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.8, delay: 1.5, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed right-6 top-1/2 -translate-y-1/2 z-50 hidden xl:flex flex-col items-center gap-4 p-3 bg-[rgba(255,255,255,0.92)] dark:bg-[rgba(18,18,20,0.90)] backdrop-blur-xl border border-black/[0.09] dark:border-white/[0.06] rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.08),0_8px_24px_rgba(0,0,0,0.10),0_0_0_1px_rgba(0,0,0,0.05)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.04)]"
+      transition={{ duration: 0.45, delay: 1.0, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed right-6 top-1/2 -translate-y-1/2 z-50 hidden xl:flex flex-col items-center gap-2 p-2 bg-surface/95 backdrop-blur-md border border-border rounded-xl shadow-[var(--shadow-sm)]"
     >
       {links.map((link, i) => (
         <a
@@ -25,15 +25,14 @@ export default function FloatingNav() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={link.name}
-          className="relative group p-2 text-text-secondary transition-all duration-300 hover:-translate-x-1"
+          className="relative group p-2 rounded-lg text-text-tertiary hover:text-text-primary hover:bg-surface-hover transition-colors duration-150"
         >
-          <span className="relative z-10 group-hover:text-accent transition-colors duration-300">
+          <span className="relative z-10">
             {link.icon}
           </span>
-          <div className="absolute inset-0 rounded-full bg-accent/[0.15] opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-md"></div>
           
           {/* Tooltip */}
-          <div className="absolute right-full mr-4 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-surface border border-border rounded-lg text-[11px] font-medium text-text-primary whitespace-nowrap shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+          <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2.5 py-1 bg-surface border border-border rounded-md text-xs font-medium text-text-primary whitespace-nowrap shadow-[var(--shadow-sm)] opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none">
             {link.name}
           </div>
         </a>
@@ -41,7 +40,7 @@ export default function FloatingNav() {
 
       <div className="w-5 h-px bg-border my-1" />
 
-      <ThemeToggle className="!p-2 !rounded-full !border-0 bg-transparent hover:bg-accent/10" />
+      <ThemeToggle className="!p-2 !rounded-lg !border-0 bg-transparent hover:bg-surface-hover" />
     </motion.div>
   );
 }

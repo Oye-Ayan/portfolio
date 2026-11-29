@@ -232,7 +232,7 @@ export default function ExpandingCards({
                   {/* Footer with Hint and Optional Link */}
                   <div className="w-full flex items-center justify-between gap-4 mt-3 px-2 text-xs text-text-tertiary">
                     <p className="text-[11px] text-white/60">
-                      Click outside or press <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-white font-mono text-[10px]">ESC</kbd> to close
+                      Click outside or press <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-white font-body font-medium text-[10px]">ESC</kbd> to close
                     </p>
                     {activeItem?.verifyUrl && (
                       <a
@@ -282,11 +282,11 @@ function ExpandCard({
       aria-expanded={isActive}
       aria-label={`${item.title}${isActive ? ' — click to view certificate' : ''}`}
       className={`group
-        relative overflow-hidden rounded-[14px] md:rounded-[18px]
-        border transition-all duration-500 ease-out
+        relative overflow-hidden rounded-2xl
+        border transition-[border-color] duration-200 ease-out
         ${isActive
-          ? 'border-accent/40 shadow-[0_0_30px_rgba(100,217,154,0.12)]'
-          : 'border-border hover:border-accent/30'
+          ? 'border-accent/40'
+          : 'border-border hover:border-text-tertiary/40'
         }
         ${isActive ? 'cursor-zoom-in' : 'cursor-pointer'}
       `}
@@ -343,7 +343,7 @@ function ExpandCard({
           {isDesktop ? (
             /* Desktop collapsed: vertical rotated text */
             <span
-              className="text-white/70 text-[11px] md:text-xs font-bold uppercase tracking-[0.25em] font-display select-none group-hover:text-accent transition-colors duration-300"
+              className="text-white/75 text-xs font-medium tracking-[0.02em] font-display select-none group-hover:text-white transition-colors duration-150"
               style={{
                 writingMode: 'vertical-rl',
                 transform: 'rotate(180deg)',
@@ -427,9 +427,9 @@ function ExpandCard({
             )}
 
             {/* View hint */}
-            <p className="text-[10px] md:text-xs text-text-tertiary/60 font-medium tracking-wider uppercase flex items-center gap-2 group-hover:text-accent transition-colors duration-300">
-              <span className="w-4 h-[1px] bg-accent/30 group-hover:bg-accent inline-block transition-colors duration-300" />
-              <span className="group-hover:translate-x-1 transition-transform duration-300">Click to view certificate</span>
+            <p className="text-xs text-white/60 font-medium flex items-center gap-2 group-hover:text-white/90 transition-colors duration-150">
+              <span className="w-3 h-[1px] bg-white/40 group-hover:bg-accent inline-block transition-colors duration-150" />
+              <span>Click to view certificate</span>
             </p>
           </motion.div>
         </motion.div>

@@ -42,33 +42,33 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-28 md:py-40 px-6 sm:px-8 relative overflow-hidden" aria-label="Contact Muhammad Ayan Khan — Get in touch">
+    <section id="contact" className="py-24 md:py-32 px-6 sm:px-8 relative overflow-hidden" aria-label="Contact Muhammad Ayan Khan — Get in touch">
       <div className="max-w-6xl mx-auto relative z-10">
         <SectionTitle
-          label="Get In Touch"
-          title="Let's Start Something Great."
-          subtitle="Open to full-time roles, engineering contracts, and technical collaborations"
+          label="Get in Touch"
+          title="Let's Work Together"
+          subtitle="Open to full-time software engineering roles, mobile projects, and technical collaborations"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-16">
           <ScrollReveal direction="left" once={false}>
             <Card tilt={true} className="h-full group">
               <div className="preserve-3d">
-                <h3 className="text-2xl font-display font-bold mb-6 text-text-primary [transform:translateZ(22px)] transition-transform duration-300">
+                <h3 className="text-xl md:text-2xl font-display font-semibold mb-4 text-text-primary [transform:translateZ(20px)]">
                   Reach Out Directly
                 </h3>
                 <p className="text-text-secondary text-sm md:text-base leading-relaxed mb-8 [transform:translateZ(14px)]">
-                  I&apos;m currently open to new software engineering opportunities in <span className="text-accent font-semibold">Flutter Development</span>, <span className="text-text-primary font-semibold">Backend Engineering</span>, and <span className="text-accent font-semibold">AI Mobile Solutions</span>.
+                  I&apos;m currently available for software engineering roles in <span className="text-text-primary font-semibold">Flutter Development</span>, <span className="text-text-primary font-semibold">Java Backend Engineering</span>, and <span className="text-accent font-semibold">Applied AI Mobile Systems</span>.
                 </p>
 
-                <div className="space-y-4 [transform:translateZ(18px)]">
+                <div className="space-y-3 [transform:translateZ(18px)]">
                   {contactInfo.map((item, index) => (
-                    <div key={index} className="flex items-center gap-4 p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-border hover:border-accent/30 transition-colors">
-                      <div className="text-accent text-lg drop-shadow-[0_0_8px_rgba(100,217,154,0.3)]">{item.icon}</div>
+                    <div key={index} className="flex items-center gap-3.5 p-3.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.03] border border-border hover:border-text-tertiary/40 transition-colors duration-150">
+                      <div className="w-5 h-5 flex items-center justify-center text-text-tertiary shrink-0">{item.icon}</div>
                       <div>
                         <p className="text-text-tertiary text-xs">{item.label}</p>
                         {item.href ? (
-                          <a href={item.href} className="text-text-primary hover:text-accent transition-colors text-sm font-medium">
+                          <a href={item.href} className="text-text-primary hover:text-accent transition-colors duration-150 text-sm font-medium">
                             {item.value}
                           </a>
                         ) : (
@@ -82,11 +82,11 @@ export default function Contact() {
             </Card>
           </ScrollReveal>
 
-          <ScrollReveal direction="right" once={false} delay={0.1}>
+          <ScrollReveal direction="right" once={false} delay={0.08}>
             <div className="space-y-6 flex flex-col justify-between h-full">
               <Card tilt={true} className="group">
                 <div className="preserve-3d">
-                  <h3 className="text-xl font-display font-bold mb-6 text-text-primary [transform:translateZ(20px)] transition-transform duration-300">
+                  <h3 className="text-xl font-display font-semibold mb-4 text-text-primary [transform:translateZ(20px)]">
                     Connect on Social
                   </h3>
                   <div className="space-y-3 [transform:translateZ(16px)]">
@@ -96,9 +96,9 @@ export default function Contact() {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-4 p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-border hover:border-accent/40 hover:bg-black/[0.04] dark:hover:bg-white/[0.04] transition-all text-text-primary hover:text-accent font-medium text-sm"
+                        className="flex items-center gap-3.5 p-3.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.03] border border-border hover:border-text-tertiary/40 hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors duration-150 text-text-primary font-medium text-sm group/social"
                       >
-                        <div className="text-accent drop-shadow-[0_0_8px_rgba(100,217,154,0.3)]">{social.icon}</div>
+                        <div className="w-5 h-5 flex items-center justify-center text-text-tertiary group-hover/social:text-text-primary transition-colors duration-150">{social.icon}</div>
                         <span>{social.label}</span>
                       </a>
                     ))}
@@ -106,15 +106,15 @@ export default function Contact() {
                 </div>
               </Card>
 
-              <Card tilt={true} className="text-center p-8 group">
+              <Card tilt={true} className="text-center p-6 md:p-8 group">
                 <div className="preserve-3d">
-                  <h3 className="text-lg font-display font-bold mb-2 text-text-primary [transform:translateZ(20px)]">
-                    Download Resume
+                  <h3 className="text-lg font-display font-semibold mb-1.5 text-text-primary [transform:translateZ(20px)]">
+                    Resume
                   </h3>
-                  <p className="text-text-secondary text-xs mb-6 [transform:translateZ(14px)]">
-                    Get a complete copy of my background & project experience
+                  <p className="text-text-secondary text-xs mb-5 [transform:translateZ(14px)]">
+                    Download a full summary of my engineering experience and projects
                   </p>
-                  <div className="[transform:translateZ(24px)] inline-block">
+                  <div className="inline-block [transform:translateZ(22px)]">
                     <Button href="/resume.pdf" variant="primary">
                       <FaDownload className="text-sm" />
                       Download Resume
@@ -126,17 +126,17 @@ export default function Contact() {
           </ScrollReveal>
         </div>
 
-        {/* GIANT EDITORIAL WATERMARK NAME */}
-        <ScrollReveal once={false} delay={0.2} className="py-12 overflow-hidden">
-          <div className="text-center font-display font-extrabold text-[12vw] leading-none tracking-tighter text-black/[0.04] dark:text-white/[0.04] select-none pointer-events-none whitespace-nowrap uppercase">
-            AYAN KHAN
+        {/* EDITORIAL WATERMARK NAME */}
+        <ScrollReveal once={false} delay={0.15} className="py-12 overflow-hidden">
+          <div className="text-center font-display font-medium text-[11vw] leading-none tracking-[-0.03em] text-black/[0.04] dark:text-white/[0.04] select-none pointer-events-none whitespace-nowrap">
+            Ayan Khan
           </div>
         </ScrollReveal>
 
         {/* SITE FOOTER */}
         <footer className="pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-text-tertiary" role="contentinfo">
           <p>© 2025 Muhammad Ayan Khan. All rights reserved.</p>
-          <p className="italic text-text-secondary">Think. Build. Repeat.</p>
+          <p className="text-text-secondary">Think. Build. Repeat.</p>
           <p>Designed & Built by Ayan</p>
         </footer>
       </div>

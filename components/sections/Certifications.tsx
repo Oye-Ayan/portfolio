@@ -65,19 +65,18 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="py-28 md:py-40 px-6 sm:px-8"
+      className="py-24 md:py-32 px-6 sm:px-8"
       aria-label="Professional certifications and credentials"
     >
       <div className="max-w-5xl mx-auto">
         {/* ── Header (portfolio-standard SectionTitle) ── */}
         <SectionTitle
-          label="Credentials"
           title="Certifications & Credentials"
-          subtitle="A curated showcase of verified certifications and credentials that validate my expertise and commitment to continuous learning."
+          subtitle="Verified technical certifications across artificial intelligence, big data, and mobile engineering"
         />
 
         {/* ── Expanding Cards Accordion ── */}
-        <ScrollReveal delay={0.15} direction="up">
+        <ScrollReveal delay={0.1} direction="up">
           <ExpandingCards
             items={certifications}
             defaultOpenIndex={0}

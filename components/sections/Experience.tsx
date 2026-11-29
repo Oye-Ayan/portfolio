@@ -32,35 +32,34 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-28 md:py-40 px-6 sm:px-8" aria-label="Work experience — Junior Java Developer at eConceptions">
+    <section id="experience" className="py-24 md:py-32 px-6 sm:px-8" aria-label="Work experience — Junior Java Developer at eConceptions">
       <div className="max-w-5xl mx-auto">
         <SectionTitle
-          label="Career"
           title="Work Experience"
-          subtitle="Professional journey in software development and backend systems"
+          subtitle="Professional engineering experience across backend microservices and mobile applications"
         />
 
-        <div className="space-y-8">
+        <div className="space-y-6">
           {experiences.map((exp, index) => (
-            <ScrollReveal key={index} delay={index * 0.12} once={false} direction="up">
+            <ScrollReveal key={index} delay={index * 0.08} once={false} direction="up">
               <Card tilt={true} className="group">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-6 preserve-3d">
-                  <div className="[transform:translateZ(20px)] transition-transform duration-300">
-                    <h3 className="text-xl md:text-2xl font-display font-bold text-text-primary tracking-tight">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-6 preserve-3d">
+                  <div className="[transform:translateZ(18px)]">
+                    <h3 className="text-xl md:text-2xl font-display font-semibold text-text-primary tracking-tight">
                       {exp.role}
                     </h3>
-                    <p className="text-accent font-semibold text-base mt-0.5">{exp.company}</p>
-                    <p className="text-text-tertiary text-xs">{exp.location}</p>
+                    <p className="text-accent font-medium text-base mt-0.5">{exp.company}</p>
+                    <p className="text-text-tertiary text-xs mt-0.5">{exp.location}</p>
                   </div>
-                  <span className="text-text-secondary text-xs whitespace-nowrap bg-surface px-3 py-1.5 rounded-lg border border-border self-start [transform:translateZ(24px)] shadow-[0_0_15px_rgba(100,217,154,0.05)]">
+                  <span className="text-text-secondary text-xs font-body font-medium tabular-nums whitespace-nowrap bg-black/[0.03] dark:bg-white/[0.04] px-3.5 py-1.5 rounded-lg border border-border self-start [transform:translateZ(22px)]">
                     {exp.period}
                   </span>
                 </div>
 
-                <ul className="space-y-3 [transform:translateZ(12px)]">
+                <ul className="space-y-2.5 [transform:translateZ(12px)]">
                   {exp.description.map((item, i) => (
                     <li key={i} className="text-text-secondary text-sm md:text-base leading-relaxed flex items-start gap-3">
-                      <span className="text-accent mt-1 flex-shrink-0 text-xs">▹</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent/70 mt-2 flex-shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}

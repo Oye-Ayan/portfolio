@@ -445,9 +445,9 @@ export default function Hero3DScene() {
       />
 
       {!isInteractive && (
-        <div className="absolute bottom-6 right-6 pointer-events-none hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/50 border border-border text-[11px] text-text-tertiary backdrop-blur-md transition-opacity">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-          <span>Interactive 3D Core • Drag to Rotate</span>
+        <div className="absolute bottom-6 right-6 pointer-events-none hidden md:flex items-center gap-2 px-3 py-1.5 rounded-md bg-surface/80 border border-border text-xs text-text-tertiary backdrop-blur-md transition-opacity">
+          <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+          <span>Interactive 3D Core • Drag to rotate</span>
         </div>
       )}
     </div>

@@ -56,41 +56,39 @@ export default function Skills() {
   ];
 
   return (
-    <section id="skills" className="py-28 md:py-40 px-6 sm:px-8" aria-label="Technical skills — Flutter, Java, Python, Firebase, and more">
+    <section id="skills" className="py-24 md:py-32 px-6 sm:px-8" aria-label="Technical skills — Flutter, Java, Python, Firebase, and more">
       <div className="max-w-6xl mx-auto">
         <TextReveal
           as="h2"
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-text-primary leading-[1.05] mb-16 md:mb-24"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-semibold tracking-[-0.025em] text-text-primary leading-[1.06] mb-16 md:mb-24"
         >
           Technical Skills
         </TextReveal>
 
-        {/* Skill groups - editorial layout, not boxes */}
+        {/* Skill groups - editorial layout */}
         <div className="space-y-12 md:space-y-16">
           {skillCategories.map((category, catIndex) => (
-            <ScrollReveal key={catIndex} delay={catIndex * 0.06} once={false}>
+            <ScrollReveal key={catIndex} delay={catIndex * 0.05} once={false}>
               <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 items-start">
                 {/* Category title */}
-                <h3 className="text-sm font-medium text-text-tertiary tracking-wide uppercase">
+                <h3 className="text-sm font-medium text-text-tertiary">
                   {category.title}
                 </h3>
 
                 {/* Skills flow */}
                 <div className="flex flex-wrap gap-3">
                   {category.skills.map((skill, skillIndex) => (
-                    <motion.div
+                    <div
                       key={skillIndex}
-                      whileHover={{ y: -4, scale: 1.04 }}
-                      whileTap={{ scale: 0.97 }}
-                      className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-border hover:border-accent/50 hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:shadow-[0_10px_25px_-5px_rgba(5,150,105,0.12)] dark:hover:shadow-[0_10px_25px_-5px_rgba(100,217,154,0.18)] transition-all duration-300 group cursor-default preserve-3d"
+                      className="flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-black/[0.02] dark:bg-white/[0.02] border border-border hover:border-text-tertiary/40 hover:bg-black/[0.04] dark:hover:bg-white/[0.04] transition-colors duration-150 group cursor-default"
                     >
-                      <div className="text-lg text-text-tertiary group-hover:text-accent [transform:translateZ(14px)] transition-all duration-300 drop-shadow-[0_0_8px_rgba(100,217,154,0.3)]">
+                      <div className="w-[18px] h-[18px] flex items-center justify-center text-base text-text-tertiary group-hover:text-text-primary transition-colors duration-150">
                         {skill.icon}
                       </div>
-                      <span className="text-text-secondary text-sm font-medium group-hover:text-text-primary [transform:translateZ(8px)] transition-colors duration-300">
+                      <span className="text-text-secondary text-sm font-medium group-hover:text-text-primary transition-colors duration-150">
                         {skill.name}
                       </span>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -103,16 +101,16 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* Additional skills - flowing editorial text, not boxes */}
-        <ScrollReveal delay={0.3} once={false} className="mt-16 md:mt-20">
+        {/* Additional skills - flowing editorial text */}
+        <ScrollReveal delay={0.2} once={false} className="mt-16 md:mt-20">
           <div className="md:grid md:grid-cols-[200px_1fr] gap-4 md:gap-8 items-start">
-            <h3 className="text-sm font-medium text-text-tertiary tracking-wide uppercase mb-4 md:mb-0">
+            <h3 className="text-sm font-medium text-text-tertiary mb-4 md:mb-0">
               Also proficient in
             </h3>
             <p className="text-text-secondary text-base leading-relaxed">
               {additionalSkills.map((skill, i) => (
                 <span key={i}>
-                  <span className="hover:text-accent transition-colors duration-300 cursor-default">
+                  <span className="hover:text-text-primary transition-colors duration-150 cursor-default">
                     {skill}
                   </span>
                   {i < additionalSkills.length - 1 && (

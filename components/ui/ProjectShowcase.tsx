@@ -143,17 +143,17 @@ function ProjectShowcaseModal({
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <div className="flex items-center gap-4 mb-6">
-              <span className="px-3 py-1 text-xs font-bold text-dark bg-accent rounded-md uppercase tracking-wider">
+              <span className="px-2.5 py-1 text-xs font-medium text-accent bg-surface border border-border rounded-md">
                 {project.subtitle || 'Project Showcase'}
               </span>
               {project.period && (
-                <span className="text-text-secondary text-sm font-medium tracking-wide">
+                <span className="text-text-secondary text-sm font-medium">
                   {project.period}
                 </span>
               )}
             </div>
 
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-text-primary tracking-tight leading-[1.1] mb-6">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-text-primary tracking-[-0.02em] leading-[1.08] mb-6">
               {project.title}
             </h2>
 
@@ -163,18 +163,18 @@ function ProjectShowcaseModal({
 
             <div className="grid grid-cols-2 gap-8 mb-12">
               <div>
-                <p className="text-text-secondary text-xs uppercase tracking-widest font-semibold mb-2">Role</p>
+                <p className="text-text-tertiary text-xs font-medium mb-1.5">Role</p>
                 <p className="text-text-primary font-medium">{project.role}</p>
               </div>
               <div>
-                <p className="text-text-secondary text-xs uppercase tracking-widest font-semibold mb-2">Platform</p>
+                <p className="text-text-tertiary text-xs font-medium mb-1.5">Platform</p>
                 <p className="text-text-primary font-medium">{project.platform}</p>
               </div>
               <div className="col-span-2">
-                <p className="text-text-secondary text-xs uppercase tracking-widest font-semibold mb-3">Technologies</p>
+                <p className="text-text-tertiary text-xs font-medium mb-2.5">Technologies</p>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <span key={tag} className="px-3 py-1.5 text-xs font-semibold text-text-primary bg-surface border border-border rounded">
+                    <span key={tag} className="px-2.5 py-1 text-xs font-medium text-text-secondary bg-surface border border-border rounded-md">
                       {tag}
                     </span>
                   ))}
@@ -182,15 +182,15 @@ function ProjectShowcaseModal({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               {project.demo && (
                 <a
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-8 py-4 bg-accent text-dark rounded-xl font-bold text-sm transition-transform hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/20"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-white dark:text-dark hover:bg-accent-hover rounded-lg font-medium text-sm transition-colors duration-150"
                 >
-                  <FiExternalLink className="text-lg" /> {project.demoLabel || 'Watch Demo'}
+                  <FiExternalLink className="text-base" /> {project.demoLabel || 'Watch Demo'}
                 </a>
               )}
               {project.github && (
@@ -198,9 +198,9 @@ function ProjectShowcaseModal({
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-8 py-4 bg-surface border border-border text-text-primary rounded-xl font-bold text-sm transition-transform hover:-translate-y-1 hover:border-accent/40"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-surface border border-border text-text-primary hover:border-text-tertiary/50 hover:bg-surface-hover rounded-lg font-medium text-sm transition-colors duration-150"
                 >
-                  <FaGithub className="text-lg" /> Source Code
+                  <FaGithub className="text-base" /> Source Code
                 </a>
               )}
             </div>

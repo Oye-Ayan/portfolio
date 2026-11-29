@@ -19,16 +19,16 @@ function RevealWord({ word, index, total }: { word: string; index: number; total
 
   return (
     <motion.span
-      initial={{ opacity: 0, y: 30, filter: 'blur(6px)' }}
-      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: 0.7,
-        delay: 0.15 + index * 0.08,
-        ease: [0.16, 1, 0.3, 1],
+        duration: 0.45,
+        delay: 0.1 + index * 0.05,
+        ease: [0.22, 1, 0.36, 1],
       }}
       className="inline-block"
       style={{
-        animation: 'heroRevealFallback 0.6s ease-out 0.7s forwards',
+        animation: 'heroRevealFallback 0.5s ease-out 0.6s forwards',
       }}
     >
       {word}{index < total - 1 ? '\u00A0' : ''}
@@ -113,12 +113,6 @@ export default function Hero() {
       {/* Dark overlay gradient */}
       <div className="video-overlay pointer-events-none" />
 
-      {/* Light mode: ambient aurora glow behind content */}
-      <div className="absolute inset-0 pointer-events-none z-[1] dark:hidden">
-        <div className="absolute top-[-10%] left-[50%] -translate-x-1/2 w-[90vw] h-[70vh] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(5,150,105,0.08)_0%,rgba(16,185,129,0.04)_40%,transparent_70%)] blur-[72px]" />
-        <div className="absolute top-[15%] right-[-5%] w-[45vw] h-[45vh] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,200,120,0.07)_0%,transparent_65%)] blur-[60px]" />
-      </div>
-
       {/* Interactive 3D WebGL Centerpiece (Desktop & Mobile) */}
       <Hero3DScene />
 
@@ -135,19 +129,19 @@ export default function Hero() {
 
         {/* Role label */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-6"
-          style={{ animation: 'heroRevealFallback 0.6s ease-out 0.5s forwards' }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-5"
+          style={{ animation: 'heroRevealFallback 0.5s ease-out 0.4s forwards' }}
         >
-          <span className=" text-xs sm:text-sm tracking-[0.15em] text-accent uppercase">
+          <span className="text-xs sm:text-sm font-medium tracking-[0.01em] text-accent">
             Software Engineer & Flutter Developer
           </span>
         </motion.div>
 
         {/* Name - large editorial display */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[6rem] font-display font-bold text-text-primary tracking-tighter leading-[1.05] mb-8">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-display font-semibold text-text-primary tracking-[-0.03em] leading-[1.04] mb-6 max-w-5xl mx-auto">
           {nameWords.map((word, i) => (
             <RevealWord key={i} word={word} index={i} total={nameWords.length} />
           ))}
@@ -155,77 +149,35 @@ export default function Hero() {
 
         {/* Short tagline */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-text-secondary text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
-          style={{ animation: 'heroRevealFallback 0.6s ease-out 0.7s forwards' }}
+          transition={{ duration: 0.45, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="text-text-secondary text-base sm:text-lg md:text-xl max-w-xl mx-auto mb-10 leading-relaxed"
+          style={{ animation: 'heroRevealFallback 0.5s ease-out 0.6s forwards' }}
         >
-          Building sleek, scalable mobile & web applications with clean architecture and a passion for elegant solutions.
+          Building production cross-platform mobile apps in Flutter, Java backend microservices, and on-device ML systems
         </motion.p>
 
         {/* CTA Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-12 pointer-events-auto"
-          style={{ animation: 'heroRevealFallback 0.6s ease-out 0.8s forwards' }}
+          transition={{ duration: 0.45, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-wrap justify-center gap-3 pointer-events-auto"
+          style={{ animation: 'heroRevealFallback 0.5s ease-out 0.7s forwards' }}
         >
           <Button href="https://github.com/Oye-Ayan" variant="primary" aria-label="View Muhammad Ayan Khan's GitHub profile">
-            <FaGithub className="text-lg" />
+            <FaGithub className="text-base" />
             GitHub
           </Button>
           <Button href="https://www.linkedin.com/in/muhammadayankhan/" variant="outline" aria-label="View Muhammad Ayan Khan's LinkedIn profile">
-            <FaLinkedin className="text-lg" />
+            <FaLinkedin className="text-base" />
             LinkedIn
           </Button>
           <Button href="#contact" variant="outline">
             Get in Touch
           </Button>
         </motion.div>
-
-        {/* Quick contact - subtle */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="flex flex-wrap justify-center gap-6 text-xs text-text-tertiary pointer-events-auto"
-          style={{ animation: 'heroRevealFallback 0.6s ease-out 0.9s forwards' }}
-        >
-          <a href="mailto:mayan921111@gmail.com" className="hover:text-accent transition-colors duration-300">
-            mayan921111@gmail.com
-          </a>
-          <span>Wah Cantt, Pakistan</span>
-        </motion.div>
-      </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.1, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
-        style={{ animation: 'heroRevealFallback 0.6s ease-out 1.2s forwards' }}
-      >
-        <motion.button
-          onClick={() => {
-            document.getElementById('about')?.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start',
-            });
-          }}
-          className="flex flex-col items-center gap-2 group"
-          aria-label="Scroll to About section"
-        >
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-5 h-8 rounded-full border border-border flex items-start justify-center pt-1.5"
-          >
-            <motion.div className="w-1 h-1.5 rounded-full bg-text-secondary" />
-          </motion.div>
-        </motion.button>
       </motion.div>
     </section>
   );
