@@ -1,21 +1,12 @@
 /**
- * JsonLd.tsx — Structured Data for Google Rich Results
- *
- * Provides five schema types:
- * 1. Person         — Who you are, occupation, credentials, social profiles
- * 2. WebSite        — Identifies your website to Google
- * 3. ProfilePage    — Marks this as a professional profile page
- * 4. BreadcrumbList — Navigation structure for rich results
- * 5. ItemList       — Top projects for knowledge panel enrichment
- *
- * Validated against https://schema.org and Google Rich Results Test
+ * JsonLd.tsx - Structured Data for Search Engines
+ * Synchronized strictly with on-page portfolio content and privacy settings.
  */
 
 export default function JsonLd() {
   const baseUrl = 'https://muhammad-ayan-khan.vercel.app';
   const now = new Date().toISOString();
 
-  // Schema 1: Person — the most important for personal branding & E-E-A-T
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -23,12 +14,11 @@ export default function JsonLd() {
     name: 'Muhammad Ayan Khan',
     givenName: 'Muhammad Ayan',
     familyName: 'Khan',
-    jobTitle: 'Software Engineer  ',
+    jobTitle: 'Backend Software Engineer (Java, Spring Boot, Groovy/Grails)',
     description:
-      'Software Engineer and Flutter Developer specializing in high-performance mobile applications, backend microservices, clean architecture, and AI integration. Currently at eConceptions as a Junior Java Developer.',
+      'Backend Software Engineer specializing in Java, Spring Boot, Groovy/Grails, and SOAP/REST APIs, with cross-platform Flutter and applied ML experience. Based in Pakistan (PKT, UTC+5) and open to remote roles.',
     url: baseUrl,
-    email: 'mailto:mayan921111@gmail.com',
-    telephone: '+92-314-5313125',
+    email: 'mailto:ayan.dev@yahoo.com',
     image: `${baseUrl}/web-app-manifest-512x512.png`,
     address: {
       '@type': 'PostalAddress',
@@ -53,24 +43,24 @@ export default function JsonLd() {
     },
     hasOccupation: {
       '@type': 'Occupation',
-      name: 'Software Engineer',
+      name: 'Backend Software Engineer',
       occupationLocation: {
         '@type': 'Country',
         name: 'Pakistan',
       },
       description:
-        'Develops cross-platform mobile applications using Flutter and Dart, backend microservices with Java Spring and Grails, and AI-powered healthcare solutions.',
+        'Builds and maintains Java, Spring Boot, and Groovy/Grails backend services with SOAP and REST API integrations, alongside Flutter mobile applications.',
       skills: [
-        'Flutter',
-        'Dart',
-        'Firebase',
         'Java',
         'Spring Boot',
-        'Python',
-        'Clean Architecture',
+        'Groovy',
+        'Grails',
+        'SOAP',
         'REST APIs',
-        'TensorFlow Lite',
-        'Groovy and Grails',
+        'MySQL',
+        'Flutter',
+        'Dart',
+        'Python',
       ],
     },
     worksFor: {
@@ -79,25 +69,21 @@ export default function JsonLd() {
       url: 'https://www.econceptions.mobi',
     },
     knowsAbout: [
+      'Java',
+      'Java 21',
+      'Spring Boot',
+      'Groovy',
+      'Grails',
+      'SOAP APIs',
+      'REST APIs',
+      'MySQL',
       'Flutter',
       'Dart',
       'Firebase',
       'Supabase',
-      'Java',
-      'Spring Boot',
-      'Grails',
       'Python',
-      'PHP',
-      'Laravel',
-      'MySQL',
-      'TensorFlow Lite',
-      'Clean Architecture',
-      'Mobile App Development',
-      'Backend Development',
-      'REST APIs',
-      'Microservices',
-      'AI Integration',
-      'Cross-Platform Development',
+      'Machine Learning',
+      'Backend Engineering',
     ],
     sameAs: [
       'https://github.com/Oye-Ayan',
@@ -105,98 +91,65 @@ export default function JsonLd() {
     ],
   };
 
-  // Schema 2: WebSite — helps Google understand the site itself
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${baseUrl}/#website`,
     url: baseUrl,
-    name: 'Muhammad Ayan Khan — Software Engineer Portfolio',
+    name: 'Muhammad Ayan Khan | Backend Software Engineer',
     description:
-      'Portfolio of Muhammad Ayan Khan — Software Engineer  . High-performance mobile apps, backend microservices, and clean architecture.',
+      'Portfolio of Muhammad Ayan Khan, Backend Software Engineer specializing in Java, Spring Boot, Groovy/Grails, and SOAP/REST APIs. Open to remote roles (PKT, UTC+5).',
     author: { '@id': `${baseUrl}/#person` },
     publisher: { '@id': `${baseUrl}/#person` },
     inLanguage: 'en-US',
   };
 
-  // Schema 3: ProfilePage — marks this as a professional profile
   const profilePageSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     '@id': `${baseUrl}/#profilepage`,
     url: baseUrl,
-    name: 'Muhammad Ayan Khan — Software Engineer Portfolio',
+    name: 'Muhammad Ayan Khan | Backend Software Engineer',
     description:
-      'Professional portfolio showcasing mobile apps, full-stack projects, and innovative AI-powered solutions by Muhammad Ayan Khan.',
+      'Portfolio featuring backend engineering work in Java, Spring Boot, and Groovy/Grails alongside Flutter and applied ML projects.',
     mainEntity: { '@id': `${baseUrl}/#person` },
     dateCreated: '2024-08-15T00:00:00Z',
     dateModified: now,
     inLanguage: 'en-US',
   };
 
-  // Schema 4: BreadcrumbList — navigation structure for rich results
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: baseUrl,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Projects',
-        item: `${baseUrl}/#projects`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: 'Experience',
-        item: `${baseUrl}/#experience`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 4,
-        name: 'Contact',
-        item: `${baseUrl}/#contact`,
-      },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: `${baseUrl}/#projects` },
+      { '@type': 'ListItem', position: 3, name: 'Experience', item: `${baseUrl}/#experience` },
+      { '@type': 'ListItem', position: 4, name: 'Contact', item: `${baseUrl}/#contact` },
     ],
   };
 
-  // Schema 5: ItemList — top projects for knowledge panel enrichment
   const projectsSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Projects by Muhammad Ayan Khan',
-    description:
-      'Selected software projects built by Muhammad Ayan Khan, Flutter Developer and Software Engineer.',
+    name: 'Lead Projects by Muhammad Ayan Khan',
+    description: 'Featured software engineering case studies by Muhammad Ayan Khan.',
     itemListElement: [
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'ArticuliCare',
+        name: 'NTS Online Testing & Assessment Portal',
         description:
-          'On-device AI-powered speech pathology detection app built with Flutter and TensorFlow Lite.',
-        url: baseUrl,
+          'Online testing and assessment platform built with Spring Boot REST APIs and React, scaled for high-concurrency candidate test sessions.',
+        url: `${baseUrl}/#projects`,
       },
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'eConceptions Backend Services',
+        name: 'ArticuliCare',
         description:
-          'Backend microservices and SOAP/REST API integrations built with Java Spring and Grails.',
-        url: baseUrl,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: 'POF Internal Flutter Application',
-        description:
-          'Flutter-based internal mobile application with Firebase backend, built during internship at Pakistan Ordnance Factories.',
-        url: baseUrl,
+          'Speech articulation screening application pairing a Flutter mobile client with MFCC audio feature extraction and an SVM classifier.',
+        url: `${baseUrl}/#projects`,
       },
     ],
   };

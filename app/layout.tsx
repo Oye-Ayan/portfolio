@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeContext";
 import Script from "next/script";
 
-const inter = Inter({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-jakarta",
   display: "swap",
   fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
 });
@@ -22,55 +22,50 @@ const BASE_URL = 'https://muhammad-ayan-khan.vercel.app';
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#64d99a' },
-    { media: '(prefers-color-scheme: light)', color: '#059669' },
+    { media: '(prefers-color-scheme: dark)', color: '#4fd18b' },
+    { media: '(prefers-color-scheme: light)', color: '#047857' },
   ],
   width: 'device-width',
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  // ── Base URL for resolving relative OG images, canonical, etc. ──
   metadataBase: new URL(BASE_URL),
 
-  // ── Core Meta ──
   title: {
-    default: "Muhammad Ayan Khan",
+    default: "Muhammad Ayan Khan | Backend Software Engineer (Java, Spring Boot, Grails)",
     template: "%s | Muhammad Ayan Khan",
   },
   description:
-    "Portfolio of Muhammad Ayan Khan — Software Engineer based in Pakistan. Specializing in high-performance mobile apps (Flutter, Firebase, Supabase), backend microservices (Java, Spring, Grails), clean architecture, and AI integration.",
+    "Backend Software Engineer specializing in Java, Spring Boot, Groovy/Grails, and SOAP/REST APIs, with Flutter mobile and applied ML experience. Based in Pakistan (PKT, UTC+5), open to remote roles.",
 
-  // ── Focused keywords — quality over quantity ──
   keywords: [
     "Muhammad Ayan Khan",
-    "Muhammad Ayan Khan portfolio",
-    "Muhammad Ayan Khan software engineer",
-    "Flutter Developer Pakistan",
-    "Software Engineer Wah Cantt",
-    "Flutter Developer portfolio",
-    "Java Developer Pakistan",
-    "ArticuliCare app",
-    "eConceptions developer",
-    "Mobile App Developer Pakistan",
+    "Backend Software Engineer",
+    "Java Backend Developer",
+    "Spring Boot Developer",
+    "Groovy Grails Developer",
+    "SOAP REST API Engineer",
+    "Java 21 Migration",
+    "Flutter Developer",
+    "Remote Backend Engineer PKT",
+    "ArticuliCare",
   ],
 
   authors: [{ name: "Muhammad Ayan Khan", url: BASE_URL }],
   creator: "Muhammad Ayan Khan",
   publisher: "Muhammad Ayan Khan",
 
-  // ── Canonical URL — prevents duplicate content ──
   alternates: {
     canonical: BASE_URL,
   },
 
-  // ── Open Graph (Facebook, LinkedIn, WhatsApp) ──
   openGraph: {
-    title: "Muhammad Ayan Khan | Software Engineer",
+    title: "Muhammad Ayan Khan | Backend Software Engineer (Java, Spring Boot, Grails)",
     description:
-      "Portfolio showcasing high-performance mobile apps, full-stack projects, AI-powered healthcare solutions, and clean architecture expertise.",
+      "Backend Software Engineer specializing in Java, Spring Boot, Groovy/Grails, and SOAP/REST APIs, alongside Flutter and applied ML projects. Open to remote roles (PKT, UTC+5).",
     url: BASE_URL,
-    siteName: "Muhammad Ayan Khan — Portfolio",
+    siteName: "Muhammad Ayan Khan Portfolio",
     type: "website",
     locale: "en_US",
     images: [
@@ -79,23 +74,20 @@ export const metadata: Metadata = {
         secureUrl: `${BASE_URL}/opengraph-image.png`,
         width: 1200,
         height: 630,
-        alt: "Muhammad Ayan Khan — Software Engineer",
+        alt: "Muhammad Ayan Khan - Backend Software Engineer Portfolio",
         type: "image/png",
       },
     ],
   },
 
-  // ── Twitter / X Card ──
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Ayan Khan | Software Engineer",
+    title: "Muhammad Ayan Khan | Backend Software Engineer (Java, Spring Boot, Grails)",
     description:
-      "Portfolio showcasing mobile apps, backend microservices, AI integration, and clean architecture.",
+      "Backend Software Engineer specializing in Java, Spring Boot, Groovy/Grails, and SOAP/REST APIs. Open to remote roles (PKT, UTC+5).",
     images: ["/opengraph-image.png"],
-    creator: "@muhammadayankhan",
   },
 
-  // ── Icons ──
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -106,10 +98,8 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
 
-  // ── Manifest for PWA ──
   manifest: "/manifest.json",
 
-  // ── Robots ──
   robots: {
     index: true,
     follow: true,
@@ -122,14 +112,10 @@ export const metadata: Metadata = {
     },
   },
 
-  // ── Search Console verifications ──
   verification: {
     google: "3c3f9f1308fd91bb",
-    // Add your Bing Webmaster Tools verification code at https://www.bing.com/webmasters
-    // bing: "YOUR_BING_VERIFY_CODE",
   },
 
-  // ── Category ──
   category: "technology",
 };
 
@@ -139,9 +125,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${inter.variable} ${outfit.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${plusJakartaSans.variable} ${outfit.variable}`}>
       <head>
-        {/* Anti-flash theme initialization script */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -164,12 +149,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased custom-scrollbar noise-overlay">
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+      <body className="antialiased custom-scrollbar">
+        <ThemeProvider>{children}</ThemeProvider>
 
-        {/* Google Analytics — deferred to lazyOnload to completely eliminate network hang/render-blocking */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-8J93HDK4N3"
           strategy="lazyOnload"

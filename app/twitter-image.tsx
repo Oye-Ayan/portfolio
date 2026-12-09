@@ -1,15 +1,8 @@
-/**
- * twitter-image.tsx — Dynamic Twitter Card Image
- * 
- * Reuses the same design as opengraph-image but exported
- * as a separate route so Twitter/X picks it up via its own meta tag.
- */
-
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
 
-export const alt = 'Muhammad Ayan Khan — Software Engineer';
+export const alt = 'Muhammad Ayan Khan - Backend Software Engineer';
 export const size = {
   width: 1200,
   height: 630,
@@ -27,13 +20,12 @@ export default async function Image() {
           flexDirection: 'column',
           justifyContent: 'center',
           padding: '80px',
-          background: 'linear-gradient(135deg, #0a0a0b 0%, #111113 40%, #0a0a0b 100%)',
+          background: 'linear-gradient(135deg, #0a0a0c 0%, #121216 45%, #0a0a0c 100%)',
           fontFamily: 'system-ui, -apple-system, sans-serif',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
-        {/* Subtle accent gradient orb */}
         <div
           style={{
             position: 'absolute',
@@ -42,34 +34,22 @@ export default async function Image() {
             width: '500px',
             height: '500px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(100, 217, 154, 0.15) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(79, 209, 139, 0.14) 0%, transparent 70%)',
           }}
         />
 
-        {/* Top label */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             gap: '10px',
-            marginBottom: '24px',
+            marginBottom: '20px',
           }}
         >
-          <div
-            style={{
-              width: '10px',
-              height: '10px',
-              borderRadius: '50%',
-              background: '#64d99a',
-              boxShadow: '0 0 20px rgba(100, 217, 154, 0.6)',
-            }}
-          />
           <span
             style={{
-              fontSize: '18px',
-              color: '#64d99a',
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
+              fontSize: '20px',
+              color: '#4fd18b',
               fontWeight: 600,
             }}
           >
@@ -77,14 +57,13 @@ export default async function Image() {
           </span>
         </div>
 
-        {/* Name */}
         <div
           style={{
-            fontSize: '72px',
-            fontWeight: 800,
-            color: '#ececee',
+            fontSize: '70px',
+            fontWeight: 700,
+            color: '#f4f4f6',
             letterSpacing: '-0.03em',
-            lineHeight: 1,
+            lineHeight: 1.05,
             marginBottom: '24px',
             display: 'flex',
           }}
@@ -92,20 +71,18 @@ export default async function Image() {
           Muhammad Ayan Khan
         </div>
 
-        {/* Description */}
         <div
           style={{
-            fontSize: '22px',
-            color: '#7a7a80',
-            maxWidth: '700px',
+            fontSize: '23px',
+            color: '#a1a1aa',
+            maxWidth: '780px',
             lineHeight: 1.5,
             display: 'flex',
           }}
         >
-          Building high-performance mobile & web applications with clean architecture, robust backends, and AI integration.
+          Java, Spring Boot, Groovy/Grails, and SOAP/REST backend services, with Flutter mobile and applied ML experience. Open to remote roles (PKT, UTC+5).
         </div>
 
-        {/* Bottom tech stack */}
         <div
           style={{
             display: 'flex',
@@ -114,17 +91,17 @@ export default async function Image() {
             flexWrap: 'wrap',
           }}
         >
-          {['Flutter', 'Firebase', 'Java', 'Spring', 'Python', 'TensorFlow'].map(
+          {['Java 21', 'Spring Boot', 'Groovy / Grails', 'SOAP / REST', 'MySQL', 'Flutter'].map(
             (tech) => (
               <div
                 key={tech}
                 style={{
                   padding: '8px 16px',
-                  borderRadius: '6px',
+                  borderRadius: '8px',
                   background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  color: '#7a7a80',
-                  fontSize: '14px',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  color: '#d4d4d8',
+                  fontSize: '15px',
                   fontWeight: 500,
                   display: 'flex',
                 }}
@@ -135,7 +112,6 @@ export default async function Image() {
           )}
         </div>
 
-        {/* Bottom accent line */}
         <div
           style={{
             position: 'absolute',
@@ -143,18 +119,17 @@ export default async function Image() {
             left: 0,
             right: 0,
             height: '4px',
-            background: 'linear-gradient(90deg, transparent, #64d99a, transparent)',
+            background: 'linear-gradient(90deg, transparent, #4fd18b, transparent)',
           }}
         />
 
-        {/* URL watermark */}
         <div
           style={{
             position: 'absolute',
             bottom: '30px',
             right: '80px',
-            fontSize: '14px',
-            color: '#4a4a50',
+            fontSize: '15px',
+            color: '#94949f',
             fontWeight: 500,
             display: 'flex',
           }}
@@ -163,8 +138,6 @@ export default async function Image() {
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size }
   );
 }

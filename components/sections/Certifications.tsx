@@ -5,82 +5,84 @@ import SectionTitle from '../ui/SectionTitle';
 import ScrollReveal from '../effects/ScrollReveal';
 import ExpandingCards, { type ExpandingCardItem } from '../ui/expanding-cards';
 
-// ─── Certification Data ──────────────────────────────────────────────────────
+// Technical certificates listed first; issue dates are shown directly on each certificate image.
 const certifications: ExpandingCardItem[] = [
   {
     id: 'ai-fundamentals',
     title: 'Artificial Intelligence Fundamentals',
+    issuer: 'IBM',
     description:
-      'Validated knowledge in core Artificial Intelligence concepts, machine learning algorithms, deep learning architectures, computer vision, and ethical AI deployment.',
+      'Covers core machine learning concepts, neural networks, computer vision basics, and responsible AI practices.',
     imgSrc: '/certifications/ibm_cred.webp',
     icon: Brain,
   },
   {
     id: 'big-data',
     title: 'Big Data 101',
+    // TODO: add issuer name if you want it shown outside the certificate image
     description:
-      'Foundational mastery in Big Data architecture, distributed storage, Hadoop ecosystem, MapReduce processing framework, and data analytics pipelines.',
+      'Introductory coursework on distributed data storage, Hadoop fundamentals, and batch data processing concepts.',
     imgSrc: '/certifications/bigdata101_preview-1.webp',
     icon: Database,
   },
   {
-    id: 'flutter-internship',
-    title: 'POF Internship in Flutter',
-    description:
-      'Official recognition for leading cross-platform Flutter application development, Firebase integration, and Agile sprint execution.',
-    imgSrc: '/certifications/pof_certificate.webp',
-    icon: Smartphone,
-    date: 'Summer 2024',
-  },
-  {
     id: 'ml-python',
     title: 'Machine Learning & Python',
+    // TODO: add issuer name if you want it shown outside the certificate image
     description:
-      'Applied Machine Learning and Python project demonstrating end-to-end data analysis, model training, and evaluation pipelines.',
+      'Hands-on Python coursework covering data preprocessing, supervised model training, and evaluation.',
     imgSrc: '/certifications/Ml&Python.webp',
     icon: Code2,
   },
   {
+    id: 'flutter-internship',
+    title: 'POF Internship in Flutter',
+    issuer: 'Pakistan Ordnance Factories (POF)',
+    date: 'Summer 2024',
+    description:
+      'Completion certificate for the 6-week summer internship building an internal Flutter and Firebase prototype.',
+    imgSrc: '/certifications/pof_certificate.webp',
+    icon: Smartphone,
+  },
+  {
     id: 'emotional-intelligence',
     title: 'Emotional Intelligence',
+    issuer: 'Deloitte',
     description:
-      'Developed essential soft skills in emotional intelligence, self-awareness, empathy, and effective communication through Deloitte\'s WorldClass initiative.',
+      'Deloitte WorldClass module covering team communication, empathy, and workplace collaboration.',
     imgSrc: '/certifications/deloitte.webp',
     icon: Lightbulb,
   },
   {
     id: 'effective-leadership',
     title: 'Effective Leadership',
+    issuer: 'Deloitte',
+    date: 'September 2026',
     description:
-      'Completed the Deloitte WorldClass Module on Effective Leadership, focusing on strategic leadership principles, impactful problem-solving, and driving sustainable societal outcomes.',
+      'Deloitte WorldClass module covering team leadership, decision-making, and structured problem-solving.',
     imgSrc: '/certifications/effective_leadership_deloitte.webp',
     icon: Award,
-    date: 'September 2026',
   },
 ];
-
-// ─── Section Component ───────────────────────────────────────────────────────
 
 export default function Certifications() {
   return (
     <section
       id="certifications"
       className="py-24 md:py-32 px-6 sm:px-8"
-      aria-label="Professional certifications and credentials"
+      aria-label="Certifications and credentials"
     >
-      <div className="max-w-5xl mx-auto">
-        {/* ── Header (portfolio-standard SectionTitle) ── */}
+      <div className="max-w-7xl mx-auto">
         <SectionTitle
           title="Certifications & Credentials"
-          subtitle="Verified technical certifications across artificial intelligence, big data, and mobile engineering"
+          subtitle="Technical certifications and completion certificates, click any card to inspect the full certificate"
         />
 
-        {/* ── Expanding Cards Accordion ── */}
-        <ScrollReveal delay={0.1} direction="up">
+        <ScrollReveal delay={0.06} direction="up" once={true}>
           <ExpandingCards
             items={certifications}
             defaultOpenIndex={0}
-            className="h-[350px] sm:h-[400px] md:h-[450px] lg:h-[480px]"
+            className="h-[360px] sm:h-[420px] md:h-[460px] lg:h-[500px]"
           />
         </ScrollReveal>
       </div>

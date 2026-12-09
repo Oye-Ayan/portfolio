@@ -1,76 +1,82 @@
 'use client';
 
-import { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 
 interface ScrollRevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
   direction?: 'up' | 'down' | 'left' | 'right' | 'none';
-  duration?: number;
   once?: boolean;
-  amount?: number;
-  scale?: number;
 }
+
+const hiddenTransform: Record<NonNullable<ScrollRevealProps['direction']>, string> = {
+  up: 'translate3d(0, 14px, 0)',
+  down: 'translate3d(0, -14px, 0)',
+  left: 'translate3d(-14px, 0, 0)',
+  right: 'translate3d(14px, 0, 0)',
+  none: 'translate3d(0, 0, 0)',
+};
 
 export default function ScrollReveal({
   children,
   className = '',
   delay = 0,
   direction = 'up',
-  duration = 0.75,
   once = true,
-  amount = 0.05,
-  scale = 1,
 }: ScrollRevealProps) {
-  const prefersReduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  const [armed, setArmed] = useState(false);
 
-  const directionMap = {
-    up: { y: 12, x: 0 },
-    down: { y: -12, x: 0 },
-    left: { y: 0, x: -12 },
-    right: { y: 0, x: 12 },
-    none: { y: 0, x: 0 },
-  };
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const offset = directionMap[direction];
+    // Only animate elements that start below the initial viewport
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      setVisible(true);
+      return;
+    }
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
+    setArmed(true);
+    setVisible(false);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          if (once) observer.disconnect();
+        } else if (!once) {
+          setVisible(false);
+        }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [once]);
 
   return (
-    <motion.div
-      initial={{
-        opacity: 0,
-        y: offset.y,
-        x: offset.x,
-        scale: scale !== 1 ? scale * 0.99 : 1,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-        x: 0,
-        scale: 1,
-      }}
-      viewport={{ once, amount }}
-      transition={{
-        duration: 0.45,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+    <div
+      ref={ref}
       className={className}
-      style={{
-        animation: 'scrollRevealFallback 0.8s ease-out 1.5s forwards',
-      }}
+      style={
+        armed
+          ? {
+              opacity: visible ? 1 : 0,
+              transform: visible ? 'translate3d(0, 0, 0)' : hiddenTransform[direction],
+              transitionProperty: 'opacity, transform',
+              transitionDuration: '520ms',
+              transitionDelay: `${Math.round(delay * 1000)}ms`,
+              transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            }
+          : undefined
+      }
     >
-      <style>{`
-        @keyframes scrollRevealFallback {
-          to { opacity: 1; transform: none; }
-        }
-      `}</style>
       {children}
-    </motion.div>
+    </div>
   );
 }

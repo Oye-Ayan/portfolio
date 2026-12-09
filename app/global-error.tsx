@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { FiRefreshCw, FiHome } from 'react-icons/fi';
+import { FiRefreshCw } from 'react-icons/fi';
 
 export default function GlobalError({
   error,
@@ -11,10 +11,10 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Auto-heal if a chunk load error or deployment mismatch occurred
     const isChunkError =
       error.name === 'ChunkLoadError' ||
       error.message?.includes('Loading chunk') ||
+      error.message?.includes('reading \'call\'') ||
       error.message?.includes('Failed to fetch dynamically imported module');
 
     if (isChunkError && typeof window !== 'undefined') {
@@ -32,37 +32,38 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body className="min-h-screen flex items-center justify-center bg-[#0a0a0b] text-[#ececee] p-6 antialiased">
-        <div className="max-w-md w-full p-8 rounded-3xl bg-[#121214] border border-white/10 shadow-2xl text-center">
-          <div className="w-14 h-14 mx-auto mb-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-            <FiRefreshCw className="text-2xl animate-spin-slow" />
+      <body className="min-h-[100dvh] flex items-center justify-center bg-[#0a0a0c] text-[#f4f4f6] p-6 antialiased font-sans">
+        <div className="max-w-md w-full p-8 rounded-2xl bg-[#121216] border border-white/10 text-center">
+          <div className="w-12 h-12 mx-auto mb-5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#4fd18b]">
+            <FiRefreshCw className="text-xl" />
           </div>
 
-          <h2 className="text-2xl font-bold mb-3 tracking-tight">
+          <h2 className="text-2xl font-medium mb-2.5 tracking-tight">
             Application Load Interrupted
           </h2>
 
-          <p className="text-sm text-zinc-400 leading-relaxed mb-8">
+          <p className="text-sm text-zinc-400 leading-relaxed mb-7">
             A temporary connection or build asset mismatch occurred. Click below to reload cleanly.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
+              type="button"
               onClick={() => {
                 if (typeof window !== 'undefined') window.location.reload();
                 else reset();
               }}
-              className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-black font-bold text-sm hover:scale-[1.02] active:scale-[0.98] transition-transform"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[10px] bg-[#f4f4f6] text-[#0a0a0c] font-medium text-sm cursor-pointer"
             >
-              <FiRefreshCw className="text-base" />
+              <FiRefreshCw className="text-sm" />
               Reload Application
             </button>
 
             <button
+              type="button"
               onClick={() => reset()}
-              className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1a1a1e] border border-white/10 text-white font-bold text-sm hover:border-emerald-500/40 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[10px] bg-[#17171c] border border-white/10 text-white font-medium text-sm cursor-pointer"
             >
-              <FiHome className="text-base" />
               Retry
             </button>
           </div>

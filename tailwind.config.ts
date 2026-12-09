@@ -27,8 +27,8 @@ const config: Config = {
         'text-tertiary': 'rgb(var(--color-text-tertiary-rgb) / <alpha-value>)',
       },
       fontFamily: {
-        display: ['var(--font-outfit)', 'sans-serif'],
-        body: ['var(--font-inter)', 'sans-serif'],
+        display: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
+        body: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
       },
     },
   },

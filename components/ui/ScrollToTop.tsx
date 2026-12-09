@@ -1,21 +1,32 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import { FiArrowUp } from 'react-icons/fi';
 
 export default function ScrollToTop() {
-  const { scrollY } = useScroll();
   const [isVisible, setIsVisible] = useState(false);
 
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    setIsVisible(latest > 400);
-  });
+  useEffect(() => {
+    // Observe the hero section instead of attaching a scroll listener
+    const hero = document.getElementById('home');
+    if (!hero) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(!entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
 
   const scrollToTop = () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
 
     if (typeof window !== 'undefined') {
@@ -24,42 +35,27 @@ export default function ScrollToTop() {
   };
 
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 12 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 group"
-        >
-          {/* Tooltip on Hover */}
-          <div
-            role="tooltip"
-            className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-md
-                       bg-surface border border-border shadow-[var(--shadow-sm)]
-                       text-xs font-medium text-text-primary whitespace-nowrap
-                       opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none"
-          >
-            Back to top
-          </div>
+    <div
+      className={`fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 group transition-[opacity,transform] duration-200 ease-out ${
+        isVisible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-3 pointer-events-none'
+      }`}
+    >
+      <div
+        role="tooltip"
+        className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-md bg-surface border border-border shadow-[var(--shadow-sm)] text-xs font-medium text-text-primary whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none"
+      >
+        Back to top
+      </div>
 
-          {/* Button */}
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Scroll back to top"
-            className="w-11 h-11 rounded-xl
-                       bg-surface/95 backdrop-blur-md border border-border
-                       text-text-secondary hover:text-text-primary hover:bg-surface-hover
-                       shadow-[var(--shadow-sm)]
-                       flex items-center justify-center
-                       active:scale-95 transition-[background-color,border-color,color,transform] duration-150 cursor-pointer"
-          >
-            <FiArrowUp className="text-lg" />
-          </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Scroll back to top"
+        tabIndex={isVisible ? 0 : -1}
+        className="w-11 h-11 rounded-xl bg-surface/95 backdrop-blur-md border border-border text-text-secondary hover:text-text-primary hover:bg-surface-hover shadow-[var(--shadow-sm)] flex items-center justify-center active:scale-95 transition-[background-color,border-color,color,transform] duration-150 cursor-pointer"
+      >
+        <FiArrowUp className="text-lg" />
+      </button>
+    </div>
   );
 }

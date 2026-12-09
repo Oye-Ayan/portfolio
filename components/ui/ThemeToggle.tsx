@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { FiSun, FiMoon } from 'react-icons/fi';
 import { useTheme } from '../theme/ThemeContext';
 import { useEffect, useState } from 'react';
@@ -18,14 +17,13 @@ export default function ThemeToggle({ className = '', showLabel = false }: Theme
     setMounted(true);
   }, []);
 
-  const sizeClasses = showLabel ? 'p-2' : 'w-10 h-10 justify-center';
+  const sizeClasses = showLabel ? 'px-3 py-2' : 'w-10 h-10 justify-center';
 
   if (!mounted) {
-    // Same footprint as the real button to avoid a layout shift; theme-neutral tokens avoid a flash.
     return (
       <div
         aria-hidden="true"
-        className={`rounded-xl border border-border bg-surface/40 ${sizeClasses} ${className}`}
+        className={`rounded-[10px] border border-border bg-surface/50 ${sizeClasses} ${className}`}
       />
     );
   }
@@ -33,35 +31,26 @@ export default function ThemeToggle({ className = '', showLabel = false }: Theme
   const isDark = theme === 'dark';
 
   return (
-    <motion.button
+    <button
       type="button"
       onClick={toggleTheme}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-      className={`relative flex items-center gap-2 rounded-xl transition-colors duration-300 border touch-manipulation ${sizeClasses} ${
+      className={`relative flex items-center gap-2 rounded-[10px] transition-[background-color,border-color,color,transform] duration-150 active:scale-95 border touch-manipulation cursor-pointer ${sizeClasses} ${
         isDark
-          ? 'bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.08] hover:border-accent/40 text-text-secondary hover:text-accent'
-          : 'bg-black/[0.04] hover:bg-black/[0.08] border-black/[0.08] hover:border-accent/50 text-text-secondary hover:text-accent'
+          ? 'bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.08] hover:border-white/[0.18] text-text-secondary hover:text-text-primary'
+          : 'bg-black/[0.03] hover:bg-black/[0.06] border-black/[0.08] hover:border-black/[0.18] text-text-secondary hover:text-text-primary'
       } ${className}`}
     >
-      <motion.span
-        key={theme}
-        initial={{ rotate: -90, opacity: 0, scale: 0.8 }}
-        animate={{ rotate: 0, opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="text-lg flex items-center justify-center"
-        aria-hidden="true"
-      >
+      <span className="text-base flex items-center justify-center" aria-hidden="true">
         {isDark ? <FiSun className="text-accent" /> : <FiMoon className="text-accent" />}
-      </motion.span>
+      </span>
 
       {showLabel && (
-        <span className="text-xs font-medium tracking-wide capitalize text-text-primary">
+        <span className="text-xs font-medium text-text-primary">
           {isDark ? 'Light' : 'Dark'} Mode
         </span>
       )}
-    </motion.button>
+    </button>
   );
 }

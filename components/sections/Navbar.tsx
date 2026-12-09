@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import Button from '../ui/Button';
 import ThemeToggle from '../ui/ThemeToggle';
@@ -21,8 +20,6 @@ const navLinks = [
 const MENU_ID = 'mobile-navigation';
 const SCROLL_LOCK_OWNER = 'mobile-menu';
 const HEADER_OFFSET = 80;
-// Ignore sub-threshold scroll jitter (iOS rubber-banding, trackpad noise) so the bar doesn't flicker.
-const SCROLL_DELTA_THRESHOLD = 6;
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
@@ -35,43 +32,37 @@ function scrollToId(targetId: string) {
 }
 
 export default function Navbar() {
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
-  const menuOpenRef = useRef(false);
 
   const closeMenu = useCallback(() => setMobileMenuOpen(false), []);
 
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    setIsScrolled(latest > 50);
+  // Zero-scroll-listener sticky bar detection using IntersectionObserver on top sentinel
+  useEffect(() => {
+    const hero = document.getElementById('home');
+    if (!hero) return;
 
-    // Keep the bar (and its close button) pinned while the menu is open.
-    if (menuOpenRef.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsScrolled(entry.intersectionRatio < 0.92);
+      },
+      { threshold: [0.92] }
+    );
 
-    const previous = scrollY.getPrevious() ?? 0;
-    const delta = latest - previous;
-    if (Math.abs(delta) < SCROLL_DELTA_THRESHOLD) return;
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
 
-    setHidden(latest > 150 && delta > 0);
-  });
-
-  // Scroll lock is applied in a layout effect so it is in place before paint and
-  // released synchronously during commit when the menu closes.
   useIsomorphicLayoutEffect(() => {
-    menuOpenRef.current = mobileMenuOpen;
     if (!mobileMenuOpen) return;
-
-    setHidden(false);
     lockScroll(SCROLL_LOCK_OWNER);
     return () => unlockScroll(SCROLL_LOCK_OWNER);
   }, [mobileMenuOpen]);
 
-  // Close on Escape, and when the viewport grows into the desktop layout.
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
@@ -97,7 +88,6 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  // Active section tracking and URL hash synchronization
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -106,20 +96,20 @@ export default function Navbar() {
             const sectionId = entry.target.id;
             setActiveSection(sectionId);
 
-            // Synchronize browser address bar cleanly without triggering scroll jumps
             if (typeof window !== 'undefined') {
               const targetHash = sectionId === 'home' ? '' : `#${sectionId}`;
               if (window.location.hash !== targetHash) {
-                const newUrl = sectionId === 'home'
-                  ? window.location.pathname + window.location.search
-                  : `${window.location.pathname}${window.location.search}#${sectionId}`;
+                const newUrl =
+                  sectionId === 'home'
+                    ? window.location.pathname + window.location.search
+                    : `${window.location.pathname}${window.location.search}#${sectionId}`;
                 window.history.replaceState(null, '', newUrl);
               }
             }
           }
         });
       },
-      { rootMargin: '-20% 0px -80% 0px' }
+      { rootMargin: '-20% 0px -78% 0px' }
     );
 
     const sections = document.querySelectorAll('section[id]');
@@ -129,16 +119,16 @@ export default function Navbar() {
   }, []);
 
   const navigateTo = (href: string) => {
-    // Release the lock imperatively so the programmatic scroll isn't swallowed by overflow: hidden.
     unlockScroll(SCROLL_LOCK_OWNER);
     setMobileMenuOpen(false);
     const targetId = href.replace('#', '');
     scrollToId(targetId);
 
     if (typeof window !== 'undefined') {
-      const newUrl = targetId === 'home'
-        ? window.location.pathname + window.location.search
-        : `${window.location.pathname}${window.location.search}#${targetId}`;
+      const newUrl =
+        targetId === 'home'
+          ? window.location.pathname + window.location.search
+          : `${window.location.pathname}${window.location.search}#${targetId}`;
       window.history.replaceState(null, '', newUrl);
     }
   };
@@ -150,29 +140,20 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.header
-        variants={{
-          visible: { y: 0, opacity: 1 },
-          hidden: { y: '-100%', opacity: 0 },
-        }}
-        initial={false}
-        animate={hidden ? 'hidden' : 'visible'}
-        transition={{ duration: 0.35, ease: 'easeInOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow,padding] duration-300 ${
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow,padding] duration-200 ${
           isScrolled || mobileMenuOpen
-            ? 'bg-dark/70 backdrop-blur-md border-b border-border shadow-[var(--shadow-nav)] dark:shadow-lg dark:shadow-black/20 py-4'
-            : 'bg-transparent border-b border-transparent py-6'
+            ? 'bg-bg/85 backdrop-blur-xl border-b border-border shadow-[var(--shadow-nav)] py-3.5'
+            : 'bg-transparent border-b border-transparent py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
-          {/* Logo / Brand */}
           <a href="#home" onClick={(e) => handleLinkClick(e, '#home')} className="relative group">
             <span className="text-lg font-display font-medium tracking-tight text-text-primary">
               Ayan<span className="text-accent">.</span>
             </span>
           </a>
 
-          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace('#', '');
@@ -182,29 +163,26 @@ export default function Navbar() {
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative text-sm font-normal transition-colors duration-150 ${
-                    isActive ? 'text-text-primary font-medium' : 'text-text-secondary hover:text-text-primary'
+                  className={`relative py-1 text-sm transition-colors duration-150 ${
+                    isActive
+                      ? 'text-text-primary font-medium'
+                      : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
                   {link.name}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeSectionIndicator"
-                      className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] bg-accent"
-                      initial={false}
-                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  )}
+                  <span
+                    className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-accent transition-transform duration-200 origin-left ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
                 </a>
               );
             })}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* The floating side rail hosts the toggle on xl+, so the bar only shows it below that. */}
             <ThemeToggle className="xl:hidden" />
 
-            {/* CTA Button Desktop */}
             <div className="hidden lg:block">
               <Button
                 variant="primary"
@@ -215,7 +193,6 @@ export default function Navbar() {
               </Button>
             </div>
 
-            {/* Mobile Menu Toggle */}
             <button
               ref={toggleRef}
               type="button"
@@ -225,58 +202,48 @@ export default function Navbar() {
               aria-expanded={mobileMenuOpen}
               aria-controls={MENU_ID}
             >
-              {mobileMenuOpen ? <FaTimes className="text-xl" aria-hidden="true" /> : <FaBars className="text-xl" aria-hidden="true" />}
+              {mobileMenuOpen ? (
+                <FaTimes className="text-xl" aria-hidden="true" />
+              ) : (
+                <FaBars className="text-xl" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
-      {/*
-        Mobile Menu Overlay — rendered as a sibling of the header (not a child) so that the
-        header's transform/backdrop-filter can't become the containing block for this fixed layer.
-      */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            key="mobile-menu"
-            id={MENU_ID}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            onClick={(e) => {
-              if (e.target === e.currentTarget) closeMenu();
-            }}
-            className="fixed inset-0 z-40 lg:hidden bg-dark/95 backdrop-blur-xl overflow-y-auto overscroll-contain flex flex-col items-center justify-center px-6 pt-24 pb-10"
-          >
-            <nav className="flex flex-col items-center gap-6 sm:gap-8" aria-label="Mobile">
-              {navLinks.map((link, i) => {
-                const isActive = activeSection === link.href.replace('#', '');
-                return (
-                  <motion.a
-                    key={link.name}
-                    ref={i === 0 ? firstLinkRef : undefined}
-                    href={link.href}
-                    onClick={(e) => handleLinkClick(e, link.href)}
-                    aria-current={isActive ? 'location' : undefined}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: 0.03 * i, ease: [0.16, 1, 0.3, 1] }}
-                    className={`px-4 py-1 text-2xl font-display font-semibold tracking-wide transition-colors touch-manipulation ${
-                      isActive ? 'text-accent' : 'text-text-primary hover:text-accent'
-                    }`}
-                  >
-                    {link.name}
-                  </motion.a>
-                );
-              })}
-              <Button variant="primary" className="mt-4" onClick={() => navigateTo('#contact')}>
-                Get in Touch
-              </Button>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {mobileMenuOpen && (
+        <div
+          id={MENU_ID}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeMenu();
+          }}
+          className="fixed inset-0 z-40 lg:hidden bg-bg/95 backdrop-blur-xl overflow-y-auto overscroll-contain flex flex-col items-center justify-center px-6 pt-24 pb-10"
+        >
+          <nav className="flex flex-col items-center gap-6 sm:gap-7" aria-label="Mobile">
+            {navLinks.map((link, i) => {
+              const isActive = activeSection === link.href.replace('#', '');
+              return (
+                <a
+                  key={link.name}
+                  ref={i === 0 ? firstLinkRef : undefined}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link.href)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`px-4 py-1 text-2xl font-display font-semibold tracking-tight transition-colors touch-manipulation ${
+                    isActive ? 'text-accent' : 'text-text-primary hover:text-accent'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
+            <Button variant="primary" className="mt-4" onClick={() => navigateTo('#contact')}>
+              Get in Touch
+            </Button>
+          </nav>
+        </div>
+      )}
     </>
   );
 }

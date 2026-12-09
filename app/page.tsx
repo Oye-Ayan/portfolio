@@ -3,51 +3,67 @@ import Navbar from '@/components/sections/Navbar';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
 import JsonLd from '@/components/seo/JsonLd';
-import LoadingScreen from '@/components/ui/LoadingScreen';
 import FloatingNav from '@/components/ui/FloatingNav';
 import ScrollToTop from '@/components/ui/ScrollToTop';
 import DeferredDecorativeEffects from '@/components/effects/DeferredDecorativeEffects';
+import {
+  SkillsSkeleton,
+  ProjectsSkeleton,
+  ExperienceSkeleton,
+  EducationSkeleton,
+  CertificationsSkeleton,
+  ContactSkeleton,
+} from '@/components/ui/SectionSkeletons';
 
-// Below-the-fold sections: Dynamically loaded to prevent asset/JS execution during initial paint (FCP/LCP)
+// Code-split below-the-fold sections with exact-geometry architectural skeletons
+// so low-bandwidth visitors get instant Hero + About paint and zero layout shift.
 const Skills = dynamic(() => import('@/components/sections/Skills'), {
-  loading: () => <div className="min-h-[300px]" aria-hidden="true" />,
+  loading: () => <SkillsSkeleton />,
 });
 
 const Projects = dynamic(() => import('@/components/sections/Projects'), {
-  loading: () => <div className="min-h-[500px]" aria-hidden="true" />,
+  loading: () => <ProjectsSkeleton />,
 });
 
 const Experience = dynamic(() => import('@/components/sections/Experience'), {
-  loading: () => <div className="min-h-[400px]" aria-hidden="true" />,
+  loading: () => <ExperienceSkeleton />,
 });
 
 const Education = dynamic(() => import('@/components/sections/Education'), {
-  loading: () => <div className="min-h-[300px]" aria-hidden="true" />,
+  loading: () => <EducationSkeleton />,
 });
 
 const Certifications = dynamic(() => import('@/components/sections/Certifications'), {
-  loading: () => <div className="min-h-[300px]" aria-hidden="true" />,
+  loading: () => <CertificationsSkeleton />,
 });
 
 const Contact = dynamic(() => import('@/components/sections/Contact'), {
-  loading: () => <div className="min-h-[350px]" aria-hidden="true" />,
+  loading: () => <ContactSkeleton />,
 });
 
 export default function Home() {
   return (
     <>
-      {/* Structured Data for Google Rich Results */}
       <JsonLd />
 
-      <main className="relative" role="main" aria-label="Muhammad Ayan Khan — Software Engineer Portfolio">
-        <LoadingScreen />
-        <FloatingNav />
-        <div className="tech-grid-bg fixed inset-0 -z-10" />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-accent focus:text-white dark:focus:text-dark focus:text-sm focus:font-semibold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
 
-        {/* Global interactive background effects — deferred to browser idle time to never block FCP */}
-        <DeferredDecorativeEffects />
+      <Navbar />
+      <FloatingNav />
+      <DeferredDecorativeEffects />
 
-        <Navbar />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="relative w-full max-w-full overflow-x-clip outline-none"
+        role="main"
+        aria-label="Muhammad Ayan Khan Backend Software Engineer Portfolio"
+      >
         <Hero />
         <About />
         <Skills />
@@ -56,8 +72,8 @@ export default function Home() {
         <Education />
         <Certifications />
         <Contact />
-        <ScrollToTop />
       </main>
+      <ScrollToTop />
     </>
   );
 }

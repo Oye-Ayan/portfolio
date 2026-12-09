@@ -1,7 +1,5 @@
-
 'use client';
 
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 import { ReactNode, useRef, useCallback } from 'react';
 
 interface ButtonProps {
@@ -12,57 +10,54 @@ interface ButtonProps {
   className?: string;
 }
 
+/**
+ * Architectural monochrome primary CTA + glass outline CTA with zero-dependency magnetic physics.
+ * Uses crisp high-contrast ink/off-white primary fills instead of neon-green fills for studio polish.
+ */
 export default function Button({
   children,
   variant = 'primary',
   href,
   onClick,
-  className = ''
+  className = '',
 }: ButtonProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
-
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 180, damping: 18, mass: 0.4 });
-  const springY = useSpring(y, { stiffness: 180, damping: 18, mass: 0.4 });
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReduced || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    x.set((e.clientX - centerX) * 0.16);
-    y.set((e.clientY - centerY) * 0.16);
-  }, [prefersReduced, x, y]);
+    const el = wrapRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = el.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.12;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.12;
+    el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+  }, []);
 
   const handleMouseLeave = useCallback(() => {
-    x.set(0);
-    y.set(0);
-  }, [x, y]);
+    if (wrapRef.current) {
+      wrapRef.current.style.transform = 'translate3d(0, 0, 0)';
+    }
+  }, []);
 
-  const baseStyles = `
-    px-5 py-2.5 rounded-lg font-medium text-sm whitespace-nowrap
-    inline-flex items-center justify-center gap-2
-    transition-[background-color,border-color,color,transform,box-shadow] duration-200
-  `.replace(/\s+/g, ' ').trim();
+  const baseStyles =
+    'px-5 py-2.5 rounded-[10px] font-medium text-sm whitespace-nowrap inline-flex items-center justify-center gap-2 transition-[background-color,border-color,color,transform,box-shadow] duration-150 active:scale-[0.98]';
 
   const variants = {
-    primary: 'bg-accent text-white dark:text-dark font-semibold hover:bg-accent-hover shadow-[0_1px_2px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.22)] active:scale-[0.98]',
-    secondary: 'bg-surface text-text-primary border border-border hover:border-text-tertiary/40 hover:bg-surface-hover shadow-[var(--shadow-sm)] active:scale-[0.98]',
-    outline: 'bg-surface/60 backdrop-blur-md border border-border text-text-primary hover:border-accent/50 hover:bg-surface-hover shadow-[var(--shadow-sm)] active:scale-[0.98]'
+    primary:
+      'bg-[#11110f] text-white hover:bg-[#232320] dark:bg-[#f4f4f6] dark:text-[#0a0a0c] dark:hover:bg-white shadow-[0_1px_2px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.18)]',
+    secondary:
+      'bg-surface text-text-primary border border-border hover:border-border-hover hover:bg-surface-hover shadow-[var(--shadow-sm)]',
+    outline:
+      'bg-surface/80 backdrop-blur-md border border-border text-text-primary hover:border-text-tertiary/60 hover:bg-surface-hover shadow-[var(--shadow-sm)]',
   };
 
   const Component = href ? 'a' : 'button';
 
   return (
-    <motion.div
-      ref={ref}
+    <div
+      ref={wrapRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ x: springX, y: springY }}
-      whileTap={{ scale: 0.98 }}
-      className="inline-block"
+      className="inline-block transition-transform duration-200 ease-out will-change-transform"
     >
       <Component
         href={href}
@@ -73,6 +68,6 @@ export default function Button({
       >
         {children}
       </Component>
-    </motion.div>
+    </div>
   );
 }
