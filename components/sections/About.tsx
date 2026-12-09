@@ -42,8 +42,7 @@ export default function About() {
           <ScrollReveal className="lg:col-span-3" direction="up" once={false}>
             <div className="space-y-6 text-text-secondary text-lg md:text-xl leading-relaxed font-body">
               <p>
-                I&apos;m a <span className="text-text-primary font-semibold">Software Engineer</span> and{' '}
-                <span className="text-text-primary font-semibold">Flutter Developer</span> focused on building dependable cross-platform mobile and web applications.
+                I&apos;m a <span className="text-text-primary font-semibold">Software Engineer</span>focused on building dependable cross-platform mobile and web applications.
               </p>
               <p>
                 At <span className="text-text-primary font-semibold">eConceptions</span>, I work as a Junior Java Developer on backend microservices and REST/SOAP API integrations. My final year project, <span className="text-accent font-semibold">ArticuliCare</span>, uses on-device TensorFlow Lite models for speech articulation disorder detection.

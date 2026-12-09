@@ -91,7 +91,7 @@ export default function Hero() {
       id="home"
       ref={sectionRef}
       className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden"
-      aria-label="Hero — Muhammad Ayan Khan, Software Engineer and Flutter Developer"
+      aria-label="Hero — Muhammad Ayan Khan, Software Engineer."
     >
       {/* Video Background */}
       <motion.div
