@@ -1,7 +1,7 @@
 {
-  "name": "Muhammad Ayan Khan — Software Engineer & Flutter Developer",
+  "name": "Muhammad Ayan Khan — Software Engineer  ",
   "short_name": "Ayan Khan",
-  "description": "Portfolio of Muhammad Ayan Khan — Software Engineer & Flutter Developer specializing in mobile apps, backend systems, and AI integration.",
+  "description": "Portfolio of Muhammad Ayan Khan — Software Engineer   specializing in mobile apps, backend systems, and AI integration.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0b",
@@ -26,5 +26,9 @@
       "type": "image/png"
     }
   ],
-  "categories": ["portfolio", "personal", "developer"]
+  "categories": [
+    "portfolio",
+    "personal",
+    "developer"
+  ]
 }

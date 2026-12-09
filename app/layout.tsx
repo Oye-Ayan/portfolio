@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | Muhammad Ayan Khan",
   },
   description:
-    "Portfolio of Muhammad Ayan Khan — Software Engineer & Flutter Developer based in Pakistan. Specializing in high-performance mobile apps (Flutter, Firebase, Supabase), backend microservices (Java, Spring, Grails), clean architecture, and AI integration.",
+    "Portfolio of Muhammad Ayan Khan — Software Engineer based in Pakistan. Specializing in high-performance mobile apps (Flutter, Firebase, Supabase), backend microservices (Java, Spring, Grails), clean architecture, and AI integration.",
 
   // ── Focused keywords — quality over quantity ──
   keywords: [
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
 
   // ── Open Graph (Facebook, LinkedIn, WhatsApp) ──
   openGraph: {
-    title: "Muhammad Ayan Khan | Software Engineer & Flutter Developer",
+    title: "Muhammad Ayan Khan | Software Engineer",
     description:
       "Portfolio showcasing high-performance mobile apps, full-stack projects, AI-powered healthcare solutions, and clean architecture expertise.",
     url: BASE_URL,
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
         secureUrl: `${BASE_URL}/opengraph-image.png`,
         width: 1200,
         height: 630,
-        alt: "Muhammad Ayan Khan — Software Engineer & Flutter Developer Portfolio",
+        alt: "Muhammad Ayan Khan — Software Engineer",
         type: "image/png",
       },
     ],
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
   // ── Twitter / X Card ──
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Ayan Khan | Software Engineer & Flutter Developer",
+    title: "Muhammad Ayan Khan | Software Engineer",
     description:
       "Portfolio showcasing mobile apps, backend microservices, AI integration, and clean architecture.",
     images: ["/opengraph-image.png"],

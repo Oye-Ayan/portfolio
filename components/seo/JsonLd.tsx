@@ -23,7 +23,7 @@ export default function JsonLd() {
     name: 'Muhammad Ayan Khan',
     givenName: 'Muhammad Ayan',
     familyName: 'Khan',
-    jobTitle: 'Software Engineer & Flutter Developer',
+    jobTitle: 'Software Engineer  ',
     description:
       'Software Engineer and Flutter Developer specializing in high-performance mobile applications, backend microservices, clean architecture, and AI integration. Currently at eConceptions as a Junior Java Developer.',
     url: baseUrl,
@@ -113,7 +113,7 @@ export default function JsonLd() {
     url: baseUrl,
     name: 'Muhammad Ayan Khan — Software Engineer Portfolio',
     description:
-      'Portfolio of Muhammad Ayan Khan — Software Engineer & Flutter Developer. High-performance mobile apps, backend microservices, and clean architecture.',
+      'Portfolio of Muhammad Ayan Khan — Software Engineer  . High-performance mobile apps, backend microservices, and clean architecture.',
     author: { '@id': `${baseUrl}/#person` },
     publisher: { '@id': `${baseUrl}/#person` },
     inLanguage: 'en-US',

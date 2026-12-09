@@ -56,7 +56,7 @@ export default function Hero() {
       video.defaultMuted = true;
       video.muted = true;
       video.preload = 'metadata';
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     };
 
     let idleId: number | null = null;
@@ -136,7 +136,7 @@ export default function Hero() {
           style={{ animation: 'heroRevealFallback 0.5s ease-out 0.4s forwards' }}
         >
           <span className="text-xs sm:text-sm font-medium tracking-[0.01em] text-accent">
-            Software Engineer & Flutter Developer
+            Software Engineer
           </span>
         </motion.div>
 
